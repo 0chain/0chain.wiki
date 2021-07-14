@@ -5,7 +5,7 @@
   + [Build 0chain](0chain_build) 
   + [Start 0chain](0chain_start)
 - [Configure 0Chain](0chain_configure)
-- [Test 0Chain](0chain_test)
+- [Test 0Chain]
   + [Unit Tests](0chain_unit_tests)
   + [Integration Tests](0chain_inegration_tests)
 - [0Chain Smart Contracts]
