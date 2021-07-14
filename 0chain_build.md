@@ -20,7 +20,7 @@ cd 0chain
 
 After running the script you will see the sharder and miner directories populated in `docker.local` folder
 
-4. Lets verify whether the directories exist by navigating to `docker.local` folder and running
+4. Let's verify whether the directories exist by navigating to `docker.local` folder and running
 
 ```
 ls 
@@ -53,29 +53,17 @@ Note: The config file should be providing the IP address of the nodes as per the
 ./docker.local/bin/build.base.sh
 ```
 
-Screenshot after successful build:
-
-![img](https://gblobscdn.gitbook.com/assets%2F-MWVCk1eOhyqygYbBmaW%2F-MdP3MFzh-37_wb-3nBx%2F-MdP7IeNUXj5ehCl5B6c%2Fscreenshot%203.PNG?alt=media&token=64a382a5-ebd4-4e74-b558-7a736e799cda)‌
-
 2. Build the sharder containers using
 
 ```
 ./docker.local/bin/build.sharders.sh
 ```
 
-Screenshot of successful build:
-
-![img](https://gblobscdn.gitbook.com/assets%2F-MWVCk1eOhyqygYbBmaW%2F-MdP3MFzh-37_wb-3nBx%2F-MdP7SR18oJIF6XCwoqO%2Fscreenshot%204.PNG?alt=media&token=ad67b5b8-55a8-4b6c-ae8a-fcfacc15a38c)
-
 3. Build the miner containers using
 
 ```
 ./docker.local/bin/build.miners.sh
 ```
-
-Screenshot of a successful build
-
-![img](https://gblobscdn.gitbook.com/assets%2F-MWVCk1eOhyqygYbBmaW%2F-MdP3MFzh-37_wb-3nBx%2F-MdP7ZTr_bmh2LyicsjA%2Fscreenshot%205.PNG?alt=media&token=725b1f93-6ced-4083-b392-029f204f995d)
 
 
 
