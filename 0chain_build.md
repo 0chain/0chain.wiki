@@ -35,16 +35,19 @@ ls
    build.magicBlock  build.unit_test        miner3        miner8
    build.miner       config                 miner4        sharder1
 ```
+## Setup Network
+
+Setup a network called testnet0 for each of these node containers to talk to each other.
+
+Note: The config file should be providing the IP address of the nodes as per the IP addresses in this network.
+
+``` 
+./docker.local/bin/setup_network.sh
+```
 
 ## Build the miner and sharder containers
 
-1. Navigate to 0chain directory
-
-```
-cd 0chain
-```
-
-2. First build the base containers using the script.(This may take few minutes)
+1. First build the base containers using the script.(This may take few minutes)
 
 ```
 ./docker.local/bin/build.base.sh
@@ -54,7 +57,7 @@ Screenshot after successful build:
 
 ![img](https://gblobscdn.gitbook.com/assets%2F-MWVCk1eOhyqygYbBmaW%2F-MdP3MFzh-37_wb-3nBx%2F-MdP7IeNUXj5ehCl5B6c%2Fscreenshot%203.PNG?alt=media&token=64a382a5-ebd4-4e74-b558-7a736e799cda)‌
 
-3. Build the sharder containers using
+2. Build the sharder containers using
 
 ```
 ./docker.local/bin/build.sharders.sh
@@ -64,7 +67,7 @@ Screenshot of successful build:
 
 ![img](https://gblobscdn.gitbook.com/assets%2F-MWVCk1eOhyqygYbBmaW%2F-MdP3MFzh-37_wb-3nBx%2F-MdP7SR18oJIF6XCwoqO%2Fscreenshot%204.PNG?alt=media&token=ad67b5b8-55a8-4b6c-ae8a-fcfacc15a38c)
 
-4. Build the miner containers using
+3. Build the miner containers using
 
 ```
 ./docker.local/bin/build.miners.sh
