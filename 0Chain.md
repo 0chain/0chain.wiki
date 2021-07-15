@@ -13,5 +13,30 @@ Sharder store blocks, keep records of View Changes through magic blocks, and res
 
 They store data of any size and provide a single source of truth for that data.
 
-[Check 0Chain Protocol Whitepapers](https://0chain.net/page-whitepapers.html)
+### Resources
+
+- Check Whitepapers on 0Chain Protocols [here](https://0chain.net/page-whitepapers.html)
+- Check our Community Forum [here] (https://community.0chain.net/).
+- If you are interested in setting up 0Chain check [0miner](https://github.com/0chain/0miner) and [blobber](https://github.com/0chain/blobber) repos.
+- Check our 0Chain blog [here](https://medium.com/0chain)
+
+### Contribute
+
+All of our code for 0Chain is open source. No matter your level of expertise. Help us make 0Chain better by sending a pull request [here](https://github.com/0chain)
+
+- [Mine Data](https://0chain.net/page-miners.html): For those looking to provide services as a storage provider
+- [Store Data](https://one.devnet-0chain.net/0box/dashboard/listallocations): For those looking for decentralized storage.
+
+
+
+### Chat
+
+For discussions, join our community chat directly on
+
+[Telegram](https://t.me/Ochain)
+
+[Twitter](https://twitter.com/0chain)
+
+[Reddit](https://www.reddit.com/r/0chain/)
+
 
