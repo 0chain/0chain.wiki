@@ -12,7 +12,7 @@
   + [Miner SC](0chain_miner_sc) 
   + [Storage SC](0chain_storage_sc)
   + [Vesting SC](0chain_vesting_sc)
-- [Deploy 0Chain Locally]
+- Deploy 0Chain Locally
   + [Linux]()
   + [Apple M1 Chip]()
 - [Help and Troubleshooting](Community)
