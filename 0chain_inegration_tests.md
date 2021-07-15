@@ -17,7 +17,7 @@ For running multiple test cases, the conductor uses a test suite that contains m
 
 `view-change tests` - Checks whether addition and removal of nodes is working
 
-.`blobber tests` - Checks whether storage functions continue to work properly despite bad or lost blobber, and confirms expected storage function failures
+`blobber tests` - Checks whether storage functions continue to work properly despite bad or lost blobber, and confirms expected storage function failures
 
 Below is an example of the conductor test suite.
 
