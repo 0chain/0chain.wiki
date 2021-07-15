@@ -7,8 +7,11 @@ Miners build, verify, notarize, and finalize blocks based on consensus. Miners n
 
 **Sharders**
 
-Sharder store blocks, keep records of View Changes through magic blocks and respond to queries from users. Anyone joining the network queries the Sharders to determine the active members of the blockchain.
+Sharder store blocks, keep records of View Changes through magic blocks, and respond to queries from users. Anyone joining the network queries the Sharders to determine the active members of the blockchain.
 
 **Blobbers**
 
 They store data of any size and provide a single source of truth for that data.
+
+[Check 0Chain Protocol Whitepapers](https://0chain.net/page-whitepapers.html)
+
