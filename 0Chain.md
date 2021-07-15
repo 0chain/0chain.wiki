@@ -17,8 +17,7 @@ They store data of any size and provide a single source of truth for that data.
 
 - Check Whitepapers on 0Chain Protocols [here](https://0chain.net/page-whitepapers.html)
 - Check our Community Forum [here](https://community.0chain.net/)
-- If you are interested in setting up 0Chain check [0miner](https://github.com/0chain/0miner) and [blobber](https://github.com/0chain/blobber) repos.
-- Check our 0Chain blog [here](https://medium.com/0chain)
+- Check our blog [here](https://medium.com/0chain)
 
 ### Contribute
 
