@@ -16,7 +16,7 @@
 - Deploy 0Chain Locally
   + [Linux]()
   + [Apple M1 Chip]()
-- [Community](Contribute)
+- [Community](Community)
 
 
 
