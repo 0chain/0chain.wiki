@@ -1,25 +1,17 @@
-0Chain is a high-performance decentralized storage network that offers privacy, GDPR compliance, tokenization, and security features for mission-critical applications.
-0Chain provides an easy-to-scale infrastructure through Miners, Sharders, and Blobbers that perform several duties necessary for functional blockchain and storage systems.
+0Chain is a high-performance decentralized storage network that offers privacy, GDPR compliance, tokenization, and security features for mission-critical applications. 
 
-**Miners**
+To understand 0Chain blockchain protocol. We will first review some key terms. 
 
-Miners build, verify, notarize, and finalize blocks based on consensus. Miners need to store wallet and smart contract states on their ledger to ensure submitted transactions are executed correctly.‌
+**Miners and Sharders:** The two major entities involved in the 0chain protocol are the miners and the sharders; the miners are responsible for the production and verification of blocks, whereas the sharders store the blocks.
 
-**Sharders**
+**Round**: A round is the process of producing a single block, divided into one or more subrounds. 
 
-Sharder store blocks, keep records of View Changes through magic blocks, and respond to queries from users. Anyone joining the network queries the Sharders to determine the active members of the blockchain.
-
-**Blobbers**
-
-They store data of any size and provide a single source of truth for that data.
-
-In this document, we provide an overview of 0Chain’s protocol. We first review
-some key terms. A round is the process of producing a single block, divided into
-one or more subrounds. In general, a block is produced in a single subround
-for all of the miners. However, if the process times out for a miner, the process
+**Block:** In general, a block is produced in a single subround for all of the miners. However, if the process times out for a miner, the process
 restarts and a new subround begins.
-The two major entities involved are the miners and the sharders; the miners are responsible for the production and verification of blocks, whereas the
-sharders store the blocks.
+
+
+
+
 Miners that are currently taking part in block production are referred to as
 being in the active set. Other miners that have been selected to start at the
 next view change are referred to as the incoming miners or as the DKG miners,
