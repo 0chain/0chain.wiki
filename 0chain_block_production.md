@@ -27,8 +27,6 @@ message contains:
    - Block id.
    - Round number.
 
-![Figure 1:Block Notarization and Finalization](https://user-images.githubusercontent.com/65766301/128001961-e0e99cd9-c574-4356-a31b-623edd458130.jpg)
-
 8. The miner goes through the finalization process (described in [Block Finalization]()) and begins a new round to work on the next block in the blockchain. 
 Generators are ordered by the priority of their blocks for the round. If the highest priority miner fails to produce a block, the block produced by the second highest priority is used, and so on until the lowest priority generator.
 
