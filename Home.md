@@ -2,7 +2,7 @@ This is the official 0chain documentation.
 
 The documentation covers :
 
-- **Overview**: This page provides an overview of 0Chain’s protocol
+- **Introduction**: This page provides an overview of 0Chain’s protocol
 - **Architecture**: This section describes working of 0chain. 
 - **Getting Started**: This section provides a guide on how to set up 0chain.
 - **Configure 0chain**: This page provides information on how to configure the 0chain blockchain properties
