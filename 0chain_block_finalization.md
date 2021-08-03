@@ -1,4 +1,5 @@
-# Block Finalization Process
+This page describe the process of block finalization for the 0chain protocol.
+
 After a miner notarizes a block, it attempts to determine which blocks are finalized; after a block is considered finalized, a miner will not accept any alternate blocks to this block or earlier blocks.
 
 The miner begins at the most recently produced block and walks back through the previous block to check for notarizations. If a block has received
