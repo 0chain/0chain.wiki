@@ -1,5 +1,3 @@
-# 0chain Block Production
-
 This page provides a detailed step-by-step process of our protocol for block production. 0Chain’s protocol is patterned after [Dfinity](#resources); reviewing their design may offer insight into our own.
 
 Every miner has a secret public/private keypair given to it through the distributed key generation (DKG) process, as detailed in [Onboarding a New Miner or Sharder]().
