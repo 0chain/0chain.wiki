@@ -1,5 +1,4 @@
-This page provides a detailed step-by-step process of our protocol for block production. 0Chain’s protocol is patterned after Dfinity [4]; reviewing
-their design may offer insight into our own.
+This page provides a detailed step-by-step process of our protocol for block production. 0Chain’s protocol is patterned after [Dfinity](#resources); reviewing their design may offer insight into our own.
 
 Every miner has a secret public/private keypair given to it through the distributed key generation (DKG) process, as detailed in [Onboarding a New Miner or Sharder]().
 
@@ -40,6 +39,9 @@ Generators are ordered by the priority of their blocks for the round. If the hig
    point, the miner can proceed to the next round to make the next block in the blockchain.
 
 
+# Resources 
+Timo Hanke, Mahnush Movahedi, and Dominic Williams. DFINITY technology overview series, consensus system. CoRR, abs/1805.04548, 2018.
+URL: http://arxiv.org/abs/1805.04548, arXiv:1805.04548.
 
 
 
