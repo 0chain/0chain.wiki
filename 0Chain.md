@@ -11,7 +11,7 @@ restarts and a new subround begins.
 
 **0chain Protocol Overview**  
 
-Miners that are currently taking part in block production are referred to as being in the active set. Other miners that have been selected to start at the next view change are referred to as the incoming miners or as the DKG miners, referring to the distributed key generation process outlined in [Section 6]().
+Miners that are currently taking part in block production are referred to as being in the active set. Other miners that have been selected to start at the next view change are referred to as the incoming miners or as the DKG miners, referring to the distributed key generation process outlined in [View Change and Distributed Key Generation]().
 
 Every round, certain miners are selected as the generators responsible for creating the block. There is a priority to the generators, so that the second
 generator’s block is only used if the first generator fails to produce a block. All miners serve as verifiers, who replay the generators’ blocks to ensure they are valid and then produce signed verification tickets as their guarantee that the block is valid. The miners then tally the votes from all verifiers; once the block has received sufficient votes, the miners send out a notarization including the
