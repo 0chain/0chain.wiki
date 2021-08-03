@@ -1,5 +1,6 @@
 - [Home](Home)
 - [Overview](0Chain)
+- [Architecture](0Chain_architecture)
 - [Getting Started]()
   + [Prerequisites](Prerequisites)
   + [Build 0chain](0chain_build) 
