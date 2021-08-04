@@ -9,9 +9,9 @@
   + [Payment](Payment)
   + [Storage](Storage)
 - 0Chain Smart Contracts
-  + [Miner SC]()
-  + [Storage SC]()
-  + [Vesting SC]()
+  + [Miner SC](0chain_miner_sc)
+  + [Storage SC](0chain_storage_sc)
+  + [Vesting SC](0chain_vesting_sc)
 - [Help](Community)
 
 
