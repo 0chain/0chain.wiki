@@ -1,4 +1,4 @@
-This page provides a more in-depth description of Merkle Patricia Trees (MPT) data structure and how it is used within 0Chain.
+1. 1. 1. 1. This page provides a more in-depth description of Merkle Patricia Trees (MPT) data structure and how it is used within 0Chain.
 
 When a miner or sharder is missing state, either because it is newly added to the active set or because it was temporarily unavailable, it must sync its state with the rest of the mining network.
 
@@ -10,12 +10,11 @@ To do this, the miner or miner requests the MPT updates from the other miners.
 
 To deal with all these different types of nodes and to support persistent and in-memory branches of nodes, an abstraction is created called NodeDB. There are three implementations of this abstraction:
 
-1. MemoryDB. This is used to track any insert/update/delete changes into the current computation. The current computation can be the entire block or a single transaction. This is important because we are able to use this to support transaction rollbacks in case of any execution failure of a transaction without rolling back the entire block.
+1. **MemoryDB**: This is used to track any insert/update/delete changes into the current computation. The current computation can be the entire block or a single transaction. This is important because we are able to use this to support transaction rollbacks in case of any execution failure of a transaction without rolling back the entire block.
 
-2. LevelDB. This is used to support multiple simultaneous branches. That is, each speculative branch path will have a separate level db for each block within the branch. A LevelDB is like a linked list with a previous and
-current members each of which is a NodeDB. Current member is either a MemoryDB or a PersistDB (see below for the later). Previous member can either be a LevelDB pointing go the state as of the prior block that is still in-memory or a PersistDB where any unmodified state beyond this LevelDB is already persisted.
+2. **LevelDB**: This is used to support multiple simultaneous branches. That is, each speculative branch path will have a separate level db for each block within the branch. A LevelDB is like a linked list with a previous and current members each of which is a NodeDB. Current member is either a MemoryDB or a PersistDB (see below for the later). Previous member can either be a LevelDB pointing go the state as of the prior block that is still in-memory or a PersistDB where any unmodified state beyond this LevelDB is already persisted.
 
-3. PersistDB. This provides an interface to interact with the underlying rocksdb to query and save the MPT nodes. 
+3. **PersistDB**: This provides an interface to interact with the underlying rocksdb to query and save the MPT nodes. 
 
 When a block is created (to propose or validate), its state starts with a LevelDB with the prior member pointing to the LevelDB of the prior block and the current member pointing to a brand new MemoryDB. As transactions are executed, the state changes are captured into the MemoryDB.
 
