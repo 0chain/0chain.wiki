@@ -1,7 +1,7 @@
 - [Home](Home)
 - [Introduction](Introduction)
 - Architecture
-  + [Miner or Sharder Onboarding](0chain_miner_ob) 
+  + [Miner or Sharder Onboarding](0chain Miner and Sharder Onboarding) 
   + [Block Production](0chain_block_production)
   + [Block Finalization](0chain_block_finalization)
   + [Merkle Patricia Trees(MPT) and Recovery](0chain_mpt_recovery) 
