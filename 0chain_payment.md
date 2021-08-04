@@ -29,11 +29,11 @@ In some cases, a client may wish to set aside funds for some ongoing service tha
 provides this behavior with token pools and markers. A marker is a message signed by the client authorizing the release of tokens when some condition is
 met. Token pools and markers have a relationship roughly akin to bank accounts and checks. Not all token pools allow the release of funds through markers, and the nature of the markers may be different for different types of token pools.
 
-The markers may include additional data, and thereby can serve as a formal commitment by the service provider to some service for the client. For instance, write markers (discussed in [Storage Architecture]()) commit a blobber to store specific data; if it is later found to be missing that data, it may be penalized.
+The markers may include additional data, and thereby can serve as a formal commitment by the service provider to some service for the client. For instance, write markers (discussed in [Storage Architecture](0chain_storage)) commit a blobber to store specific data; if it is later found to be missing that data, it may be penalized.
 
 An additional benefit of this design is that the service provider can observe the balance of the token pools, and thereby know that there are sufficient funds available to pay for the service, with two caveats:
 
-* The client may decide to close the token pool and, depending on the design of the pool, recover (some portion of) the tokens; however, there is a delay before the client recovers their funds, allowing service providers to redeem any outstanding markers. Depending on the service, the client may need to meet additional conditions before reclaiming their tokens. [Storage Architecture]() illustrates an example of how this process can work.
+* The client may decide to close the token pool and, depending on the design of the pool, recover (some portion of) the tokens; however, there is a delay before the client recovers their funds, allowing service providers to redeem any outstanding markers. Depending on the service, the client may need to meet additional conditions before reclaiming their tokens. [Storage Architecture](0chain_storage) illustrates an example of how this process can work.
 
 * If multiple providers can draw from the same token pool, there may be outstanding markers that have not yet been redeemed.
 
