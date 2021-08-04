@@ -2,7 +2,7 @@ In 0Chain’s network, storage is provided by specialized entities called blobbe
 
 **Blobber**: A blobber is responsible for storing data in exchange for rewards. 
 
-Our design relies on the use of signed markers, as described in Token Pools and Markers section under 0chain payment architecture(0chain_payment). Critically for storage, when the blobber redeems these markers on the blockchain, they also serve as a public commitment to store the data provided. Our protocol was first outlined in a DAPPCON paper [[7]](#resources), as well as a related technical report [[2]](#resources).
+Our design relies on the use of signed markers, as described in [0Chain Payment architecture](0chain_payment) page under Token Pools and Markers header. Critically for storage, when the blobber redeems these markers on the blockchain, they also serve as a public commitment to store the data provided. Our protocol was first outlined in a DAPPCON paper [[7]](#resources), as well as a related technical report [[2]](#resources).
 
 For storage, there are different amounts of storage that must be understood for a blobber:
 
