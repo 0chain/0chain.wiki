@@ -6,8 +6,7 @@ To do this, the miner or miner requests the MPT updates from the other miners.
 
 0Chain uses a consensus algorithm that is speculative resulting in a slightly lagging finality. This trade-off achieves high throughput and is similar to how hardware optimizes the instruction pipeline with speculative branch prediction to move as fast as possible. Operating at a very high speed along with speculative branching requires a very sophisticated data structure to manage the state.
 
-0Chain uses the same Merkle Patricia Trie (MPT) as Ethereum [[3]](#resources). An MPT contains a single root node and several intermediate nodes and leaf nodes. The intermediate nodes can be either full nodes or extension nodes*
-.All these nodes are persisted into RocksDB [[9]](#resources). Due to speculation, not every computed node is immediately saved to the database It is necessary to operate both persisted nodes as well as in-memory nodes. Further, among the in-memory nodes, it is also necessary to have several parallel paths and following each path can result in different state values.
+0Chain uses the same Merkle Patricia Trie (MPT) as Ethereum [[3]](#resources). An MPT contains a single root node and several intermediate nodes and leaf nodes. The intermediate nodes can be either full nodes or extension nodes[*](#resources).All these nodes are persisted into RocksDB [[9]](#resources). Due to speculation, not every computed node is immediately saved to the database It is necessary to operate both persisted nodes as well as in-memory nodes. Further, among the in-memory nodes, it is also necessary to have several parallel paths and following each path can result in different state values.
 
 To deal with all these different types of nodes and to support persistent and in-memory branches of nodes, an abstraction is created called NodeDB. There are three implementations of this abstraction:
 
@@ -46,4 +45,11 @@ It should be noted that the current implementation of MPT is not very general bu
 # Resources 
 
 
-1See the Ethereum wiki [3] for details on these node types.
+*See the Ethereum wiki [3] for details on these node types.
+
+[3] Ethereum wiki: Modified merkle patricia trie specification.https://eth.wiki/en/fundamentals/patricia-tree.
+
+[9] Rocksdb: A persistent key-value store for fast storage environments. https://rocksdb.org/.
+
+
+
