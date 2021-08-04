@@ -1,6 +1,6 @@
 - [Home](Home)
 - [Introduction](0Chain)
-- [Architecture](0Chain_architecture)
+- [Architecture]
   + [Miner or Sharder Onboarding](0chain_miner_ob) 
   + [Block Production](0chain_block_production)
   + [Block Finalization](0chain_block_finalization)
