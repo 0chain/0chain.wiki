@@ -1,4 +1,4 @@
-1. 1. 1. 1. This page provides a more in-depth description of Merkle Patricia Trees (MPT) data structure and how it is used within 0Chain.
+This page provides a more in-depth description of Merkle Patricia Trees (MPT) data structure and how it is used within 0Chain.
 
 When a miner or sharder is missing state, either because it is newly added to the active set or because it was temporarily unavailable, it must sync its state with the rest of the mining network.
 
