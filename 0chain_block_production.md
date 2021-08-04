@@ -1,6 +1,6 @@
 This page provides a detailed step-by-step process of our protocol for block production. 0Chain’s protocol is patterned after [Dfinity](#resources); reviewing their design may offer insight into our own.
 
-Every miner has a secret public/private keypair given to it through the distributed key generation (DKG) process, as detailed in [Onboarding a New Miner or Sharder]().
+Every miner has a secret public/private keypair given to it through the distributed key generation (DKG) process, as detailed in [Onboarding a New Miner or Sharder](0chain_miner_ob).
 
 In every round, a miner takes the following steps:
 
@@ -27,11 +27,12 @@ message contains:
    - Block id.
    - Round number.
 
-8. The miner goes through the finalization process (described in [Block Finalization]()) and begins a new round to work on the next block in the blockchain. 
-Generators are ordered by the priority of their blocks for the round. If the highest priority miner fails to produce a block, the block produced by the second highest priority is used, and so on until the lowest priority generator.
+8. The miner goes through the finalization process (described in [Block Finalization](0chain_block_finalization)) and begins a new round to work on the next block in the blockchain. 
+   Generators are ordered by the priority of their blocks for the round. If the highest priority miner fails to produce a block, the block produced by 
+   the second highest priority is used, and so on until the lowest priority generator.
 
-   In the unlikely event that no generator is able to produce a block (or that a miner has not received blocks from any generators), the round is said to 
-   timeout and the round is restarted, beginning a new subround. A new set of generators are selected, and the process repeats as per normal.
+   In the unlikely event that no generator is able to produce a block (or that a miner has not received blocks from any generators), the round is said 
+   to timeout and the round is restarted, beginning a new subround. A new set of generators are selected, and the process repeats as per normal.
 
    If a miner receives a notarized block from a different subround, it changes its own subround to match the subround of the notarized block. At this 
    point, the miner can proceed to the next round to make the next block in the blockchain.
