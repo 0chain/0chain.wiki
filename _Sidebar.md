@@ -7,6 +7,7 @@
   + [Merkle Patricia Trees(MPT) and Recovery](0chain_MPT) 
   - View Change and Distributed Key Generation(DKG)
     + [Overview](0chain_View_Change_and_DKG)
+    + [Design] (DKG design)
   + [Payment](Payment)
   + [Storage](Storage)
 - 0Chain Smart Contracts
