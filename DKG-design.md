@@ -70,12 +70,14 @@ The smart contract is responsible for distributed key generation (DKG) is placed
 
 Smart contract implements classical state machine approach for managing current DKG state. Current state is stored in MPT as a `PhaseNode` structure. 
 
-`type PhaseNode struct {
+```
+type PhaseNode struct {
 	Phase        Phase `json:"phase"`
 	StartRound   int64 `json:"start_round"`
 	CurrentRound int64 `json:"current_round"`
 	Restarts     int64 `json:"restarts"`
-}`
+}
+```
 
 Every time transition is made `PhaseNode.Phase` following actions are executed sequentially
 1. Phase transition function is executed
