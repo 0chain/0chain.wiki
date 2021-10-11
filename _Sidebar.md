@@ -5,7 +5,7 @@
   + [Block Production](Block_Production)
   + [Block Finalization](Block_Finalization)
   + [Merkle Patricia Trees(MPT) and Recovery](0chain_MPT) 
-  - View Change and Distributed Key Generation(DKG)
+  - [View Change and Distributed Key Generation(DKG)](0chain_View_Change_and_DKG)
     + [Overview](0chain_View_Change_and_DKG)
     + [Design](DKG-design)
   + [Payment](Payment)
