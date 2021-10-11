@@ -63,10 +63,9 @@ transaction to Miner SC to notify it, that the data is stored. If T miners
 don't send the transaction, then this magic block rejected and VC restarted.
 Because, miners without DKG secrets can't continue BC.
 
-
 ## Miner smart contract
-The smart contract is responsible for distributed key generation (DKG) is placed at `code/go/0chain.net/smartcontract/minersc`
-![scheme1](https://github.com/0chain/0chain/blob/staging/docs/sc_state_machine.png)
+The smart contract is responsible for distributed key generation (DKG) is placed at `smartcontract/minersc`
+![scheme2](https://github.com/0chain/0chain/blob/staging/docs/sc_state_machine.png)
 
 Smart contract implements classical state machine approach for managing current DKG state. Current state is stored in MPT as a `PhaseNode` structure. 
 
@@ -105,3 +104,21 @@ Data created at MPT
 * `shareSignsOrShares`
 * * Adds group share or signs `group_share_or_signs`
 * * Updates miners MPK list `miners_mpk` with revealed shares
+
+## View-change protocol
+View-change protocol implements classical state machine pattern
+![scheme1](https://github.com/0chain/0chain/blob/staging/docs/protocol_state_machine.png)
+
+### DKGProcess
+`DKGProcess()` is the main func running view change protocol on the miners side (miner/protocol_view_change.go). The miner queries sharders every `repeat` interval via rest api for PhaseNode change (rest api returns current last finalized block version of PhaseNode). 
+If phase state is changed to the next one, state machine transfer is executed. 
+If phase changed was missed and smart contract is more than one stage further DKG process is restarted.
+
+### ContributeMpk
+```
+node = getDKGMinersFromState(lfb, MINERS_SC_NODE_KEY)
+viewChangeProcess.viewChangeDKG =  MakeDKG(node.T, node.N)
+```
+
+Miner gets stored (lfb) miner list, uses it’s T N to create own DKG , stores it to chain as viewChangeDKG structure and sends contributeMpk transaction with generated MPKs.
+
