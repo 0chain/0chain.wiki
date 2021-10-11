@@ -109,6 +109,38 @@ Data created at MPT
 View-change protocol implements classical state machine pattern
 ![scheme1](https://github.com/0chain/0chain/blob/staging/docs/protocol_state_machine.png)
 
+### Data
+
+```
+type viewChangeProcess struct {
+	shareOrSigns  *block.ShareOrSigns
+	mpks          *block.Mpks
+	viewChangeDKG *bls.DKG
+}
+```
+
+```
+type DKG struct {
+	T  int
+	N  int
+	ID PartyID
+	msk []Key
+	sij                  map[PartyID]Key
+	receivedSecretShares map[PartyID]Key
+	Si Key
+	Pi *PublicKey
+	mpks      []PublicKey
+}
+```
+
+```
+type DKGSummary struct {
+	datastore.IDField
+	StartingRound int64             `json:"starting_round"`
+	SecretShares  map[string]string `json:"secret_shares"`
+}
+```
+
 ### DKGProcess
 `DKGProcess()` is the main func running view change protocol on the miners side (miner/protocol_view_change.go). The miner queries sharders every `repeat` interval via rest api for PhaseNode change (rest api returns current last finalized block version of PhaseNode). 
 If phase state is changed to the next one, state machine transfer is executed. 
@@ -118,7 +150,138 @@ If phase changed was missed and smart contract is more than one stage further DK
 ```
 node = getDKGMinersFromState(lfb, MINERS_SC_NODE_KEY)
 viewChangeProcess.viewChangeDKG =  MakeDKG(node.T, node.N)
+SendSmartContractTxn(minersc.ADDRESS, viewChangeProcess.viewChangeDKG.GetMPKs(), node.N2NURLs())
 ```
 
-Miner gets stored (lfb) miner list, uses it’s T N to create own DKG , stores it to chain as viewChangeDKG structure and sends contributeMpk transaction with generated MPKs.
+- gets stored (lfb) miner list from state
+- uses it’s T N to create own DKG
+- stores it to chain as viewChangeDKG structure 
+- sends contributeMpk transaction with generated MPKs
 
+### SendSijs
+```
+mpks = mc.getMinersMpks(lfb)
+node = getDKGMinersFromState(lfb, MINERS_SC_NODE_KEY)
+dkg = viewChangeProcess.viewChangeDKG
+registerMiners(mpks, node)
+For every mpk in mpks
+	id = bls.ComputeIDdkg(mpk)
+	share = ComputeDKGKeyShare(id, dkg)
+	viewChangeDKG.AddSecretShare(share)
+        sendDKGShare(share, node)
+```
+
+- gets stored (lfb) MPK list from state
+- gets stored (lfb) miner list from state 
+- registers miners
+- for every MPK 
+  - generate it's id, share
+  - store share to chain
+  - send shares to miners
+
+### ReceiveShare
+```
+mpks = viewChangeProcess.mpks
+dkg = viewChangeProcess.viewChangeDKG
+valid = ValidateShare(dkg, mpk, share)
+
+if valid
+    dkg.AddSecretShare(ComputeIDdkg(nodeID), receivedShare, false)
+```
+
+- receive share via REST API
+- validate secret share with stored MPK
+- store in dkg if valid
+
+### PublishShareOrSigns
+```
+mpks = mc.getMinersMpks(lfb)
+ids = bls.ComputeIDdkg(mpks)
+dkg = viewChangeProcess.viewChangeDKG
+sos = viewChangeProcess.shareOrSigns = createSOS(dkg, ids)
+node = getDKGMinersFromState(lfb, MINERS_SC_NODE_KEY)
+
+signatureScheme = chain.GetServerChain().GetSignatureScheme()
+for every share in sos.ShareOrSigns
+    signatureScheme.Verify(share.Sign, node.publicKeys, share.Message)
+
+SendSmartContractTxn(minersc.ADDRESS, sos, node.N2NURLs())
+```
+
+- create share or sign  with shares DKGKeyShare((bls.ComputeIDdkg(k))) for every miner MPK 
+- verify every share for miners list 
+- send share or sign to miners
+
+### Wait
+```
+magicBlock = mc.GetMagicBlockFromSC(lfb)
+dkg = viewChangeProcess.viewChangeDKG
+mpks = magicBlock.Mpks.GetMpkMap()
+
+myShare = share.ShareOrSigns[selfNodeKey]
+For every key, sos in magicBlock
+    validShare = ValidateShare(dkg, MPKs[sos], share)
+    if validShare
+        AddSecretShare(dkg, bls.ComputeIDdkg(key), myShare)
+
+AggregatePublicKeyShares(dkg, mpks)
+AggregateSecretKeyShares(dkg)
+StoreDKGSummary(dkg.GetDKGSummary())
+StoreMagicBlock(magicBlock)
+
+viewChangeProcess.clearViewChange()
+```
+
+- load created magic block from smartcontract
+- use stored in chain dkg
+- use stored in magic block mpks
+- validate every share in magic block 
+- add this share if valid to dkg
+- aggregate public shares to dkg
+- aggregate secret shares to dkg
+- store DKGSummary to the store for future use in VRFs
+- store magic block to store
+- prepare whole view change structure for future use
+
+## VRF
+Every protocol round VRF share is created.
+
+### SendVRF
+```
+mb  = GetMagicBlock(current_round)
+message = current_number + timeou_count + last_round_vrf_random_seed
+var dkg = mc.GetDKGFromSummary(current_round)
+share = GetBlsShare(message, current_round, dkg)
+AddVRFShare(current_round, share)
+
+if mb.Miners hasNode sender_node
+    SendVRFShare(share)
+``` 
+- use last magic block
+- create message as concatenation of three fields
+- uses created DKGsummary from view-change protocol to create DKG
+- if miner is from miners list create share
+- send share to all miners from list
+
+### AddVRFShare
+```
+message = GetBlsMessageForRound(current_round)
+partyID = ComputeIDdkg(share.GetPartyID)
+dkg     = GetDKG(current_round)
+valid = VerifySignature(dkg, share, message, partyID)
+
+if valid 
+    AddVRFShare(share, dkg.T)
+    
+collected = checkThreshold(current_round, dkg.T) //ThresholdNumBLSSigReceived()
+if collected 
+	previous_round = GetRound(mr.GetRoundNumber() - 1)
+        groupSignature = CalBlsGpSign(dkg, share )
+        bOutput = Hash(groupSignature)
+	computeRoundRandomSeed(previous_round, current_round, rbo) //used to start next round
+```
+- validate received share
+- add share to store
+- check threshold of collected VRFs
+- if collected enough compute random seed
+- use random seed to start next round
