@@ -3,6 +3,7 @@
 - Architecture
   - [Consensus protocol](0chain_Consensus_Protocol)
     + [Overview](Consensus_Overview) 
+    + [Design](Consensus_Design) 
     + [Miner or Sharder Onboarding](Miner_or_Sharder_Onboarding) 
     + [Block Production](Block_Production)
     + [Block Finalization](Block_Finalization)
