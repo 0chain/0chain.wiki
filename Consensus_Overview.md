@@ -58,7 +58,7 @@ In practice, honest node do not need to wait Delta time to transit to the next r
 Optimistic responsiveness hugely increase blockchain progress speed in case of honest leader, letting it move at a speed of network latency without any delays. When leader is byzantine honest replicas rely on timeout to switch to the next ranked leader, this switch significantly slows blockchain down, but insures its safety. We assume that byzantine cases are rare and participants will be incentivize to behave accordingly, so byzantine cases won't occur often enough to significantly slow progress. 
 
 ### Protocol complexity
-In best case protocol uses O(n*n) messages at a speed of network latency. At worst case, protocol with a small improvement uses O(n^2) messages with O(f*Delta) latency. Look attack section for more details on worst cases. 
+In best case protocol uses O(n * n) messages at a speed of network latency. At worst case, protocol with a small improvement uses O(n^2) messages with O(f * Delta) latency. Look attack section for more details on worst cases. 
 
 ## Round restart
 
