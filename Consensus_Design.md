@@ -1,7 +1,4 @@
-## Consensus implementation
-
 # Consensus implementation
-
 
 ## Data structures
 ### Round
