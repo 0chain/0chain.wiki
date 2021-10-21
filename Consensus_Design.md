@@ -1,5 +1,9 @@
 # Consensus implementation
 
+## Worker
+
+
+
 ## Data structures
 ### Round
 Round is the main structure that holds all related to consensus protocol data.
@@ -83,4 +87,32 @@ Time when VRF process is started
 
 #### TimeoutCounter
 Structure used for handling round timeout logic
- 
+
+#### Delta
+Delta is adaptive time interval used to collect blocks for block verification
+```go
+        waitTime := config.BlockProposalMaxWaitTime
+	mb := mc.GetMagicBlock(r.GetRoundNumber())
+	medianTime := mb.Miners.GetMedianNetworkTime()
+	generators := mc.GetGenerators(r)
+	for _, g := range generators {
+		sendTime := g.GetLargeMessageSendTime()
+		if sendTime < medianTime {
+			waitTime = time.Duration(int64(math.Round(sendTime)/1000000)) * time.Millisecond
+		}
+	}
+
+	minerNT := time.Duration(int64(miner.GetLargeMessageSendTime()/1000000)) * time.Millisecond
+	if minerNT >= waitTime {
+		mr.delta = time.Millisecond
+	} else {
+		mr.delta = waitTime - minerNT
+	}
+````
+
+#### VerificationTickets
+All verification tickets collected for current round by miner
+
+#### VrfShare
+VRF Share current miner created for given round
+
