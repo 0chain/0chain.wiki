@@ -12,23 +12,28 @@ vrfs.SetParty(msg.Sender)
 msg.VRFShare = vrfs
 ```
 - **MessageVerify**. Proposal sent for verification by leader
-
+```go
+var msg = NewBlockMessage(MessageVerify, node.GetSender(ctx), nil, block)
+```
 - **MessageVerificationTicket**. Verification sent by miner
+```go
+msg := NewBlockMessage(MessageVerificationTicket, node.GetSender(ctx), nil, nil)
+msg.BlockVerificationTicket = bvt
+```
 - **MessageNotarization**. Notarization created by miner, light version of MessageNotarizedBlock without notarized block
+```go
+var msg = NewBlockMessage(MessageNotarization, node.GetSender(ctx), nil, nil)
+msg.Notarization = notarization
+```
 - **MessageNotarizedBlock**. Notarized block together with notarization.
 ```go
-type BlockMessage struct {
-	Type                    int
-	Sender                  *node.Node
-	Round                   *Round
-	Block                   *block.Block
-	BlockVerificationTicket *block.BlockVerificationTicket
-	Notarization            *Notarization
-	Timestamp               time.Time
-	RetryCount              int8
-	VRFShare                *round.VRFShare
+var msg = &BlockMessage{
+	Sender: node.GetSender(ctx),
+	Type:   MessageNotarizedBlock,
+	Block:  b,
 }
 ```
+
 #### HandleVRFShare(ctx, bmsg)
 
 #### HandleVerifyBlockMessage(ctx, bmsg)
@@ -160,3 +165,17 @@ All verification tickets collected for current round by miner
 #### VrfShare
 VRF Share current miner created for given round
 
+### BlockMessage
+```go
+type BlockMessage struct {
+	Type                    int
+	Sender                  *node.Node
+	Round                   *Round
+	Block                   *block.Block
+	BlockVerificationTicket *block.BlockVerificationTicket
+	Notarization            *Notarization
+	Timestamp               time.Time
+	RetryCount              int8
+	VRFShare                *round.VRFShare
+}
+```
