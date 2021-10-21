@@ -66,4 +66,21 @@ Implementation of state machine pattern, responsible for storing round phase, on
 7. RoundStateFinalizing
 8. RoundStateFinalized
 
+#### ProposedBlocks
+All proposed blocks known for this round
 
+#### NotarizedBlocks
+All notarized blocks known for this round
+
+#### Shares
+All VRF shares collected for this round
+
+#### SoftTimeoutCount
+Every time round timeout happens, SoftTimeoutCount is incremented and checked for equality to `round_restart_mult` and if equal round is restarted.
+
+#### VrfStartTime
+Time when VRF process is started
+
+#### TimeoutCounter
+Structure used for handling round timeout logic
+ 
