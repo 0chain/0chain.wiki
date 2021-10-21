@@ -1,6 +1,50 @@
 # Consensus implementation
 
-## Worker
+## Workers
+Protocol is operated through several workers, each worker is responsible for part of protocols logic
+
+### BlockWorker 
+BlockWorker runs main protocol loop. It is responsible for processing 5 messages:
+- **MessageVRFShare**. VRF share sent by miner
+```go
+var msg = NewBlockMessage(MessageVRFShare, node.GetSender(ctx), nil, nil)
+vrfs.SetParty(msg.Sender)
+msg.VRFShare = vrfs
+```
+- **MessageVerify**. Proposal sent for verification by leader
+
+- **MessageVerificationTicket**. Verification sent by miner
+- **MessageNotarization**. Notarization created by miner, light version of MessageNotarizedBlock without notarized block
+- **MessageNotarizedBlock**. Notarized block together with notarization.
+```go
+type BlockMessage struct {
+	Type                    int
+	Sender                  *node.Node
+	Round                   *Round
+	Block                   *block.Block
+	BlockVerificationTicket *block.BlockVerificationTicket
+	Notarization            *Notarization
+	Timestamp               time.Time
+	RetryCount              int8
+	VRFShare                *round.VRFShare
+}
+```
+#### HandleVRFShare(ctx, bmsg)
+
+#### HandleVerifyBlockMessage(ctx, bmsg)
+
+#### HandleVerificationTicketMessage(ctx, bmsg)
+
+#### HandleNotarizationMessage(ctx, bmsg)
+
+#### HandleNotarizedBlockMessage(ctx, bmsg)
+
+
+
+### RoundWorker
+
+### FinalizeRoundWorker
+
 
 
 
