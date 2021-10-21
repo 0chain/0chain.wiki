@@ -9,14 +9,8 @@ type Round struct {
 	datastore.NOIDField
 	Number        int64 `json:"number"`
 	RandomSeed    int64 `json:"round_random_seed"`
-
-	// For generator, this is the block the miner is generating till a
-	// notarization is received. For a verifier, this is the block that is
-	// currently the best block received for verification. Once a round is
-	// finalized, this is the finalized block of the given round.
 	Block     *block.Block `json:"-"`
 	VRFOutput string       `json:"vrf_output"`
-
 	minerPerm       []int
 	state           int32
 	proposedBlocks  []*block.Block
@@ -42,3 +36,34 @@ type timeoutCounter struct {
 	votes map[string]int // voted miner_id -> timeout
 }
 ```
+
+#### Number
+Number stores round number this structure is associated with. Number is set during when round is created and never changes.
+
+#### RandomSeed
+Random seed is generated during VRF process and is used to create miner permutation and to choose current leaders. 
+```go
+RBO = encryption.Hash(groupSignature.GetHexString())
+RandomSeed := RBO[0:16]
+```
+#### Block
+For generator, this is the block the miner is generating till a notarization is received. For a verifier, this is the block that is currently the best block received for verification. Once a round is finalized, this is the finalized block of the given round.
+
+#### VRFOutput
+Copy of RBO used for RandomSeed creation
+
+#### MinerPerm
+Permutation of miners for given round
+
+#### State
+Implementation of state machine pattern, responsible for storing round phase, one of given values:
+1. RoundShareVRF
+2. RoundVRFComplete
+3. RoundGenerating (not used)
+4. RoundGenerated (not used)
+5. RoundCollectingBlockProposals
+6. RoundStateVerificationTimedOut
+7. RoundStateFinalizing
+8. RoundStateFinalized
+
+
