@@ -53,6 +53,31 @@ if len(shares) < blsThreshold {
 ```
 
 #### HandleVerifyBlockMessage(ctx, bmsg)
+```go
+if mr == nil { //seems not right
+	mc.startRound(ctx, mr, b.GetRoundRandomSeed())
+}
+err := b.Validate(ctx)
+
+if mr.GetRandomSeed() == b.GetRoundRandomSeed() {
+	b = mc.AddRoundBlock(mr, b)
+	mc.checkBlockNotarization(ctx, mr, b)
+	return
+}
+
+vts := mr.GetVerificationTickets(b.Hash)
+if len(vts) == 0 || !b.IsBlockNotarized() {
+	//mc.AddToRoundVerification(ctx, mr, b)
+	if !mc.ValidGenerator(mr.Round, b) {
+                return
+        }
+        b.ComputeChainWeight()
+	mr.AddProposedBlock(b)
+        mc.AddRoundBlock(mr, b)
+
+        go mc.CollectBlocksForVerification(vctx, mr)
+}
+```
 
 #### HandleVerificationTicketMessage(ctx, bmsg)
 
