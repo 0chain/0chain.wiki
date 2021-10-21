@@ -35,6 +35,22 @@ var msg = &BlockMessage{
 ```
 
 #### HandleVRFShare(ctx, bmsg)
+```go
+var mr = mc.getOrStartRoundNotAhead(ctx, msg.VRFShare.Round)
+mr.AddTimeoutVote(vrfs.GetRoundTimeoutCount(), vrfs.GetParty().ID)
+msg, err := mc.GetBlsMessageForRound(mr.Round)
+dkg.VerifySignature(&share, msg, partyID)
+mr.setState(RoundShareVRF)
+mr.shares[share.party.GetKey()] = share
+
+if len(shares) < blsThreshold {
+	groupSignature, err = dkg.CalBlsGpSign(recSig, recFrom)
+	var rbOutput = encryption.Hash(groupSignature.GetHexString())
+	mr.SetVRFOutput(rbOutput)
+	seed, err := strconv.ParseUint(rbo[0:16], 16, 64)
+        mc.startRound(ctx, mr, seed) //generates new block if generator
+}
+```
 
 #### HandleVerifyBlockMessage(ctx, bmsg)
 
