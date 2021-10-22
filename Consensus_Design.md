@@ -120,6 +120,19 @@ if len(vts) == 0 || !b.IsBlockNotarized() {
 ```
 
 #### HandleVerificationTicketMessage(ctx, bmsg)
+The main goal of this phase is to collect all verification tickets for current and create notarization for it. 
+
+In theory, we can collect tickets for next rounds, we still do not know how to verify this block, but we can collect tickets, load block by id and create notarization for it.
+
+1. Miner gets or create new round for this ticket
+2. Miner verifies tickets in some sophisticated
+3. Adds verification ticket to round
+4. Check blocks notarization
+4a. Sets random seed of round to new one even if it is already set
+4b. Sets current round to notarized blocks round if it is bigger (is it the case??)
+4c. Broadcasts Notarization 
+4d. Starts new round
+
 ```go
 	var mr = mc.getOrStartRoundNotAhead(ctx, rn)
         mc.verifyTicketsWithRetry(ctx, rn, bvt.BlockID, []*block.VerificationTicket{&bvt.VerificationTicket}, 3)
@@ -131,12 +144,20 @@ if len(vts) == 0 || !b.IsBlockNotarized() {
 	mc.AddVerificationTicket(b, vt)
 
 	//mc.checkBlockNotarization(ctx, r, b)
+        seed = b.GetRoundRandomSeed()
 	mc.SetRandomSeed(r, seed)
+	c.setCurrentRound(roundNumber)
 	go mc.SendNotarization(context.Background(), b)
 	go mc.startNextRoundNotAhead(common.GetRootContext(), r) //increments round and sends VRFShare
 ```
 
 #### HandleNotarizationMessage(ctx, bmsg)
+The main goal of this phase is to verify notarization and transit to new round
+
+1. If miner has no round retry message (fussy logic!!!). In theory, we should create new round, get block from network and transit to the knew round.
+2. If miner has no block get it from network async (Should we load it sync???)
+3. Miner merges verification tickets from notarization and checks block for notarization itself
+4. Transit to the next round if everything is correct
 ```go
 	var r = mc.GetMinerRound(not.Round)
 	if r == nil {
@@ -161,6 +182,12 @@ if len(vts) == 0 || !b.IsBlockNotarized() {
 ```
 
 #### HandleNotarizedBlockMessage(ctx, bmsg)
+The main goal of this phase is to verify notarization block and transit to new round
+1. Get or start new round
+2. Verify all notarizations
+3. If VRF is not complete, start new round with notarized block's seed (start round will generate proposal if we are leaders, not sure it is what we want)
+4. Sets new round block 
+5. Starts new round
 ```go
 	var mr = mc.getOrStartRoundNotAhead(ctx, nb.Round)
         err := mc.VerifyNotarization(ctx, nb, nb.GetVerificationTickets(), mr.GetRoundNumber())
@@ -169,9 +196,7 @@ if len(vts) == 0 || !b.IsBlockNotarized() {
 	}
 
 	var b = mc.AddRoundBlock(mr, nb)
-	if !mc.AddNotarizedBlock(ctx, mr, b) {
-		return
-	}
+	mc.AddNotarizedBlock(ctx, mr, b)
 	mc.StartNextRound(ctx, mr) // start next or skip
 ```
 
