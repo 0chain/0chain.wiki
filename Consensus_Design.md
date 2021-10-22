@@ -93,15 +93,45 @@ if len(vts) == 0 || !b.IsBlockNotarized() {
 	//mc.checkBlockNotarization(ctx, r, b)
 	mc.SetRandomSeed(r, seed)
 	go mc.SendNotarization(context.Background(), b)
-	go mc.startNextRoundNotAhead(common.GetRootContext(), r)
+	go mc.startNextRoundNotAhead(common.GetRootContext(), r) //increments round and sends VRFShare
 ```
 
-
 #### HandleNotarizationMessage(ctx, bmsg)
+	var r = mc.GetMinerRound(not.Round)
+	if r == nil {
+		msg.Retry(mc.blockMessageChannel)
+                return
+        }
+
+	var b, err = mc.GetBlock(ctx, not.BlockID)
+	if err != nil {
+		go mc.GetNotarizedBlock(ctx, not.BlockID, not.Round)
+		return
+	}
+	//go mc.MergeNotarization(ctx, r, b, vts)
+        go(
+                mc.VerifyTickets(ctx, b.Hash, vts, r.GetRoundNumber());
+		mc.MergeVerificationTickets(b, vts)
+
+	        mc.SetRandomSeed(r, seed)
+	        go mc.SendNotarization(context.Background(), b)
+	        go mc.startNextRoundNotAhead(common.GetRootContext(), r) //increments round and sends VRFShare
+        )
 
 #### HandleNotarizedBlockMessage(ctx, bmsg)
+```go
+	var mr = mc.getOrStartRoundNotAhead(ctx, nb.Round)
+        err := mc.VerifyNotarization(ctx, nb, nb.GetVerificationTickets(), mr.GetRoundNumber())
+	if !mr.IsVRFComplete() {
+		mc.startRound(ctx, mr, nb.GetRoundRandomSeed()) //????
+	}
 
-
+	var b = mc.AddRoundBlock(mr, nb)
+	if !mc.AddNotarizedBlock(ctx, mr, b) {
+		return
+	}
+	mc.StartNextRound(ctx, mr) // start next or skip
+```
 
 ### RoundWorker
 
