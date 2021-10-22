@@ -60,8 +60,21 @@ if len(shares) < blsThreshold {
 ```
 
 #### HandleVerifyBlockMessage(ctx, bmsg)
+Main goal of verification stage is to verify best ranked proposal and broadcast our verification ticket to all miners. This stage is implemented in two substage: 
+- at first miner collects blocks for verification and starts the timer 
+- after timer is done, miner selects top ranked collected block and votes for it
+
+In theory, this stage should be done optimistically and if top ranked proposal is received miner should vote for it immediately and wait for delta only in case it should switch to the next rank. Instead we use dynamically calculated Delta for every waiting interval and probably is a sophisticated delay that should be eliminated in the future.
+
+1. Start round for new block if not exist (it is faulty logic since we should know seed to verify proposed block's seed)
+2. Validate block
+3. Add this block to round as current proposed
+4. Check notarizations in case proposed block is already notarized (how is it even possible??)
+5. Add this block to verification 
+6. Set round state to RoundCollectingBlockProposals
 
 ```go
+//collect
 if mr == nil { //seems not right
 	mc.startRound(ctx, mr, b.GetRoundRandomSeed())
 }
@@ -84,7 +97,26 @@ if len(vts) == 0 || !b.IsBlockNotarized() {
         mc.AddRoundBlock(mr, b)
 
         go mc.CollectBlocksForVerification(vctx, mr)
+	r.SetState(round.RoundCollectingBlockProposals)
 }
+```
+
+1. When timer is ready (in Delta after start) get top ranked block
+2. Verify it
+3. Broadcast verification ticket to all miners
+4. Set this block as round block
+5. Check for notarization and if it is notarized broadcast Notarization and send Notarization Block to miners
+
+```go
+//when timer is done
+	b = TopRank(r.GetBlocksByRank(blocks))
+        if mc.GetCurrentRound() != r.GetRoundNumber() {
+		return nil, ErrRoundMismatch
+	} 
+        bvt = mc.VerifyBlock(ctx, b)
+	go mc.SendVerificationTicket(ctx, b, bvt)
+        r.Block = b
+	mc.ProcessVerifiedTicket(ctx, r, b, &bvt.VerificationTicket)
 ```
 
 #### HandleVerificationTicketMessage(ctx, bmsg)
