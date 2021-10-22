@@ -35,6 +35,13 @@ var msg = &BlockMessage{
 ```
 
 #### HandleVRFShare(ctx, bmsg)
+Main goal of this stage is to create random seed during VRF process. See [DKG process](0chain_View_Change_and_DKG) for more datails.
+1. When miner receives VRFShare it tries to find this round in storage and if it is not created yet creates it. It looks correct, since we do not want to loose share in case we are delayed a little (probably at previous round) and haven't started this round yet.
+2. Miner tracks this share timeout 
+3. Verifies VRF signature
+4. And checks threshold to create random seed and start round
+5. After new round is started in case current miner is generator it generates new proposal and send it to all other miners
+
 ```go
 var mr = mc.getOrStartRoundNotAhead(ctx, msg.VRFShare.Round)
 mr.AddTimeoutVote(vrfs.GetRoundTimeoutCount(), vrfs.GetParty().ID)
@@ -53,6 +60,7 @@ if len(shares) < blsThreshold {
 ```
 
 #### HandleVerifyBlockMessage(ctx, bmsg)
+
 ```go
 if mr == nil { //seems not right
 	mc.startRound(ctx, mr, b.GetRoundRandomSeed())
