@@ -97,6 +97,7 @@ if len(vts) == 0 || !b.IsBlockNotarized() {
 ```
 
 #### HandleNotarizationMessage(ctx, bmsg)
+```go
 	var r = mc.GetMinerRound(not.Round)
 	if r == nil {
 		msg.Retry(mc.blockMessageChannel)
@@ -117,6 +118,7 @@ if len(vts) == 0 || !b.IsBlockNotarized() {
 	        go mc.SendNotarization(context.Background(), b)
 	        go mc.startNextRoundNotAhead(common.GetRootContext(), r) //increments round and sends VRFShare
         )
+```
 
 #### HandleNotarizedBlockMessage(ctx, bmsg)
 ```go
