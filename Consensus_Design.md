@@ -80,6 +80,22 @@ if len(vts) == 0 || !b.IsBlockNotarized() {
 ```
 
 #### HandleVerificationTicketMessage(ctx, bmsg)
+```go
+	var mr = mc.getOrStartRoundNotAhead(ctx, rn)
+        mc.verifyTicketsWithRetry(ctx, rn, bvt.BlockID, []*block.VerificationTicket{&bvt.VerificationTicket}, 3)
+	b, err := mc.GetBlock(ctx, bvt.BlockID)
+	if err != nil {
+		mr.AddVerificationTickets([]*block.BlockVerificationTicket{bvt})
+		return
+	}
+	mc.AddVerificationTicket(b, vt)
+
+	//mc.checkBlockNotarization(ctx, r, b)
+	mc.SetRandomSeed(r, seed)
+	go mc.SendNotarization(context.Background(), b)
+	go mc.startNextRoundNotAhead(common.GetRootContext(), r)
+```
+
 
 #### HandleNotarizationMessage(ctx, bmsg)
 
