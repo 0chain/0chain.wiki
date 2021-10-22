@@ -128,10 +128,10 @@ In theory, we can collect tickets for next rounds, we still do not know how to v
 2. Miner verifies tickets in some sophisticated
 3. Adds verification ticket to round
 4. Check blocks notarization
-   a. Sets random seed of round to new one even if it is already set
-   b. Sets current round to notarized blocks round if it is bigger (is it the case??)
-   c. Broadcasts Notarization 
-   d. Starts new round
+   1. Sets random seed of round to new one even if it is already set
+   2. Sets current round to notarized blocks round if it is bigger (is it the case??)
+   3. Broadcasts Notarization 
+   4. Starts new round
 
 ```go
 	var mr = mc.getOrStartRoundNotAhead(ctx, rn)
