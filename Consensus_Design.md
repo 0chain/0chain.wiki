@@ -201,6 +201,73 @@ The main goal of this phase is to verify notarization block and transit to new r
 ```
 
 ### RoundWorker
+Round worker runs round timer and reacts to round timeouts accordingly. It is responsible for processing two main types of timeouts: soft and hard. Every ``conf.round_restart_mult``(set to 2 by default) timeout is processed like hard, all others starting from 0 like soft.
+
+Round worker only monitors current round and changes round to monitor every timeout. It means that while we are in wait it does not matter if network make progress or not, next timer will be created only after timeout, so protocol can't guarantee that new round will timeout exactly after ``tick`` time, it can take up to `` 2*tick`` to timeout.
+
+If current round is not created for some reason last finalized round is used instead and current round is set to last finalized round. In general it is not a good idea to make progression backwards, but we can.
+
+#### Timer
+Timer is initiated with 4 seconds but after first timeout is recalculated
+```go
+//SteadyStateFinalizationTimer - a metric that tracks the steady state finality time (time between two successive finalized blocks in steady state)
+ssft := int(math.Ceil(chain.SteadyStateFinalizationTimer.Mean() / 1000000))
+tick := conf.softto_min //softto_min default is 3000 millisecs
+if tick < conf.softto_mult*ssft { //softto_mult default is 3
+	tick = conf.softto_mult * ssft
+}
+return tick //in milliseconds
+```
+
+#### Soft timeout
+Soft timeouts are handled 
+1. If we were generators and proposed block, resend it
+2. If VRF share were produced resend it
+
+```go
+if len(proposals) > 0 { // send the best block to the network
+		go mc.SendBlock(context.Background(), b)
+}
+if r.vrfShare != nil {
+	go mc.SendVRFShare(context.Background(), r.vrfShare.Clone())
+}
+
+```
+
+#### Hard timeout
+When hard timeout happens current round is restarted.
+1. Miner loads LFB from sharder if don't have one
+2. Create round if needed and update round seed for lfb 
+3. Resend lfb to sharders if miner is ahead
+4. We are looking for the first nect to lfb round where neither we nor other miners have notarized block, or other miner's block has different to ours block seed or notarized block has zero seed. We restart this round starting from VRF phase 
+
+
+```go
+mc.ensureLatestFinalizedBlocks(ctx)
+if lfbr == nil {
+	lfbr = mc.AddRound(mc.CreateRound(round.NewRound(lfb.Round))).(*Round)
+}
+if lfb.RoundRandomSeed != 0 && lfbr.RandomSeed != lfb.RoundRandomSeed {
+	lfbr.SetRandomSeedForNotarizedBlock(lfb.RoundRandomSeed, 0)
+}
+if isAhead {
+	mc.kickSharders(ctx) // not updated, kick sharders finalization
+}
+
+	var xrhnb = xr.GetHeaviestNotarizedBlock()
+	if xrhnb == nil {
+		// fetch from remote miner
+		xrhnb = mc.GetHeaviestNotarizedBlock(ctx, xr)
+	}
+	if xrhnb == nil ||
+		xrhnb.GetRoundRandomSeed() == 0 ||
+		xrhnb.GetRoundRandomSeed() != xr.GetRandomSeed() {
+		xr.Restart()
+		xr.IncrementTimeoutCount(mc.getRoundRandomSeed(i-1), mc.GetMiners(i))
+		mc.RedoVrfShare(ctx, xr)
+	}
+
+```
 
 ### FinalizeRoundWorker
 
