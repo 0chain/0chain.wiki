@@ -254,18 +254,18 @@ if isAhead {
 	mc.kickSharders(ctx) // not updated, kick sharders finalization
 }
 
-	var xrhnb = xr.GetHeaviestNotarizedBlock()
-	if xrhnb == nil {
-		// fetch from remote miner
-		xrhnb = mc.GetHeaviestNotarizedBlock(ctx, xr)
-	}
-	if xrhnb == nil ||
-		xrhnb.GetRoundRandomSeed() == 0 ||
-		xrhnb.GetRoundRandomSeed() != xr.GetRandomSeed() {
-		xr.Restart()
-		xr.IncrementTimeoutCount(mc.getRoundRandomSeed(i-1), mc.GetMiners(i))
-		mc.RedoVrfShare(ctx, xr)
-	}
+var xrhnb = xr.GetHeaviestNotarizedBlock()
+if xrhnb == nil {
+	// fetch from remote miner
+	xrhnb = mc.GetHeaviestNotarizedBlock(ctx, xr)
+}
+if xrhnb == nil ||
+	xrhnb.GetRoundRandomSeed() == 0 ||
+	xrhnb.GetRoundRandomSeed() != xr.GetRandomSeed() {
+	xr.Restart()
+	xr.IncrementTimeoutCount(mc.getRoundRandomSeed(i-1), mc.GetMiners(i))
+	mc.RedoVrfShare(ctx, xr)
+}
 
 ```
 
