@@ -269,10 +269,34 @@ if xrhnb == nil ||
 
 ```
 
-### FinalizeRoundWorker
+### Finalize workers
 
+#### FinalizeRoundWorker
+Finalize round worker listens to ``finalizedRoundsChannel`` and processes round finalizations. 
 
+1. Compute block to finalize
+2. Collect all blocks between this block and last finalized block
+3. Perform view change
+4. Send block for finalization
+4. Prune chain
+5. If round of block to finalize (computed in 1) is less than last finalized block miner reverts lfb and sets computed block as lfb. 
+```go
+lfb := c.ComputeFinalizedBlock(ctx, plfb.Round, r)
+for b := lfb; b != nil && b.Hash != plfb.Hash; b = b.PrevBlock {
+	frchain = append(frchain, b)
+}
+c.viewChanger.ViewChange(ctx, lfb);
+c.finalizedBlocksChannel <- fb
+c.PruneChain(ctx, frchain[len(frchain)-1])
+```
 
+#### FinalizedBlockWorker
+1. 
+
+```go
+fb := <-c.finalizedBlocksChannel
+
+```
 
 ## Data structures
 ### Round
