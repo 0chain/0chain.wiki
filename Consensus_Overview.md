@@ -66,4 +66,9 @@ In best case protocol uses O(n * n) messages at a speed of network latency. At w
 
 ## Known attacks
 
+##Literature
+[0] [The 0Chain Consensus Protocol](https://drive.google.com/file/d/1KcfkQ1HmtGXvXzZtalNkVHMmIcwOiA7k/view)
+[1] [DFINITY Technology Overview SeriesConsensus System](https://dfinity.org/pdf-viewer/pdfs/viewer?file=../library/dfinity-consensus.pdf)
+[2] [Dfinity Consensus, Explored](https://eprint.iacr.org/2018/1153)
+[3] 
 
