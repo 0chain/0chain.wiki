@@ -291,11 +291,26 @@ c.PruneChain(ctx, frchain[len(frchain)-1])
 ```
 
 #### FinalizedBlockWorker
-1. 
+1. Sharders try to repair their chain
+2. Updates block's state from other miner or sharders if needed
+3. Save block state changes and rebase state
+4. Update latest finalized block
+5. Update miners/sharder finalzied block
+6. Prune dead blocks
 
 ```go
 fb := <-c.finalizedBlocksChannel
-
+if fb.MagicBlock != nil && node.Self.Type == node.NodeTypeSharder {
+	var err = c.repairChain(ctx, fb, bsh.SaveMagicBlock())
+}
+c.GetBlockStateChange(fb)
+c.SaveChanges(ctx, fb)
+c.rebaseState(fb)
+c.SetLatestOwnFinalizedBlockRound(fb.Round)
+c.SetLatestFinalizedBlock(fb)
+c.SetLatestFinalizedMagicBlock(fb)
+go mOrSh.UpdateFinalizedBlock(ctx, fb)
+c.DeleteBlocks(deadBlocks)
 ```
 
 ## Data structures
