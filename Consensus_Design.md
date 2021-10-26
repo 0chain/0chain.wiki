@@ -1,7 +1,7 @@
 # Consensus implementation
 
 ## Workers
-Protocol is operated through several workers, each worker is responsible for part of protocols logic
+Protocol is executed through several workers, each worker is responsible for part of protocols logic
 
 ### BlockWorker 
 BlockWorker runs main protocol loop. It is responsible for processing 5 messages:
