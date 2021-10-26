@@ -4,7 +4,7 @@
 Protocol is executed through several workers, each worker is responsible for part of protocols logic
 
 ### BlockWorker 
-BlockWorker runs main protocol loop. It is responsible for processing 5 messages:
+BlockWorker runs main protocol loop. It is responsible for processing following messages:
 - **MessageVRFShare**. VRF share sent by miner
 ```go
 var msg = NewBlockMessage(MessageVRFShare, node.GetSender(ctx), nil, nil)
@@ -20,7 +20,7 @@ var msg = NewBlockMessage(MessageVerify, node.GetSender(ctx), nil, block)
 msg := NewBlockMessage(MessageVerificationTicket, node.GetSender(ctx), nil, nil)
 msg.BlockVerificationTicket = bvt
 ```
-- **MessageNotarization**. Notarization created by miner, light version of MessageNotarizedBlock without notarized block
+- **MessageNotarization**. Notarization created by miner, light version of MessageNotarizedBlock without notarized block itself and only tickets included
 ```go
 var msg = NewBlockMessage(MessageNotarization, node.GetSender(ctx), nil, nil)
 msg.Notarization = notarization
@@ -36,11 +36,11 @@ var msg = &BlockMessage{
 
 #### HandleVRFShare(ctx, bmsg)
 Main goal of this stage is to create random seed during VRF process. See [DKG process](0chain_View_Change_and_DKG) for more datails.
-1. When miner receives VRFShare it tries to find this round in storage and if it is not created yet creates it. It looks correct, since we do not want to loose share in case we are delayed a little (probably at previous round) and haven't started this round yet.
+1. When miner receives VRFShare it tries to find this round in storage and if it is not created yet creates it. We do not want to loose share in case we are delayed a little (probably at previous round) and haven't started this round yet.
 2. Miner tracks this share timeout 
 3. Verifies VRF signature
-4. And checks threshold to create random seed and start round
-5. After new round is started in case current miner is generator it generates new proposal and send it to all other miners
+4. And checks threshold to create random seed and starts round
+5. After new round is started, if current miner is generator, it generates new proposal and sends it to all other miners
 
 ```go
 var mr = mc.getOrStartRoundNotAhead(ctx, msg.VRFShare.Round)
@@ -60,16 +60,16 @@ if len(shares) < blsThreshold {
 ```
 
 #### HandleVerifyBlockMessage(ctx, bmsg)
-Main goal of verification stage is to verify best ranked proposal and broadcast our verification ticket to all miners. This stage is implemented in two substage: 
+Main goal of verification stage is to verify best ranked proposal and broadcast own verification ticket to all miners. This stage is implemented in two substages: 
 - at first miner collects blocks for verification and starts the timer 
 - after timer is done, miner selects top ranked collected block and votes for it
 
 In theory, this stage should be done optimistically and if top ranked proposal is received miner should vote for it immediately and wait for delta only in case it should switch to the next rank. Instead we use dynamically calculated Delta for every waiting interval and probably is a sophisticated delay that should be eliminated in the future.
 
-1. Start round for new block if not exist (it is faulty logic since we should know seed to verify proposed block's seed)
+1. Start round for new block if not exist _(this logic might be faulty since we should know seed to verify proposed block's seed)_
 2. Validate block
 3. Add this block to round as current proposed
-4. Check notarizations in case proposed block is already notarized (how is it even possible??)
+4. Check notarizations in case proposed block is already notarized _(not sure that it is possible)_
 5. Add this block to verification 
 6. Set round state to RoundCollectingBlockProposals
 
@@ -105,7 +105,7 @@ if len(vts) == 0 || !b.IsBlockNotarized() {
 2. Verify it
 3. Broadcast verification ticket to all miners
 4. Set this block as round block
-5. Check for notarization and if it is notarized broadcast Notarization and send Notarization Block to miners
+5. Check for notarization and if it is notarized broadcast ``Notarization`` and send ``Notarization Block`` to miners
 
 ```go
 //when timer is done
@@ -120,17 +120,17 @@ if len(vts) == 0 || !b.IsBlockNotarized() {
 ```
 
 #### HandleVerificationTicketMessage(ctx, bmsg)
-The main goal of this phase is to collect all verification tickets for current and create notarization for it. 
+The main goal of this phase is to collect all verification tickets for current round and create notarization for verified block. 
 
 In theory, we can collect tickets for next rounds, we still do not know how to verify this block, but we can collect tickets, load block by id and create notarization for it.
 
-1. Miner gets or create new round for this ticket
-2. Miner verifies tickets in some sophisticated
+1. Miner gets or creates new round for this ticket
+2. Miner verifies tickets in some sophisticated manner
 3. Adds verification ticket to round
-4. Check blocks notarization
+4. Checks blocks notarization
    1. Sets random seed of round to new one even if it is already set
-   2. Sets current round to notarized blocks round if it is bigger (is it the case??)
-   3. Broadcasts Notarization 
+   2. Sets current round to notarized block's round if it is bigger (not sure it is possible)
+   3. Broadcasts ``Notarization``
    4. Starts new round
 
 ```go
@@ -154,8 +154,8 @@ In theory, we can collect tickets for next rounds, we still do not know how to v
 #### HandleNotarizationMessage(ctx, bmsg)
 The main goal of this phase is to verify notarization and transit to new round
 
-1. If miner has no round retry message (fussy logic!!!). In theory, we should create new round, get block from network and transit to the knew round.
-2. If miner has no block get it from network async (Should we load it sync???)
+1. If miner has no round, retry message _(might be faulty logic)_. In theory, we should create new round, get block from network and force transit to the new round.
+2. If miner has no block, get it from network async _(probably we should load it sync)_
 3. Miner merges verification tickets from notarization and checks block for notarization itself
 4. Transit to the next round if everything is correct
 ```go
@@ -182,7 +182,7 @@ The main goal of this phase is to verify notarization and transit to new round
 ```
 
 #### HandleNotarizedBlockMessage(ctx, bmsg)
-The main goal of this phase is to verify notarization block and transit to new round
+The main goal of this phase is to verify notarization block and transit to the new round
 1. Get or start new round
 2. Verify all notarizations
 3. If VRF is not complete, start new round with notarized block's seed (start round will generate proposal if we are leaders, not sure it is what we want)
@@ -201,11 +201,11 @@ The main goal of this phase is to verify notarization block and transit to new r
 ```
 
 ### RoundWorker
-Round worker runs round timer and reacts to round timeouts accordingly. It is responsible for processing two main types of timeouts: soft and hard. Every ``conf.round_restart_mult``(set to 2 by default) timeout is processed like hard, all others starting from 0 like soft.
+Round worker runs round timer and reacts to round timeouts accordingly. Worker is responsible for processing two main types of timeouts: soft and hard. Every ``conf.round_restart_mult``(set to 2 by default) timeout is processed like hard, all others starting from 0 like soft.
 
-Round worker only monitors current round and changes round to monitor every timeout. It means that while we are in wait it does not matter if network make progress or not, next timer will be created only after timeout, so protocol can't guarantee that new round will timeout exactly after ``tick`` time, it can take up to `` 2*tick`` to timeout.
+Round worker only monitors current round and changes round to monitor every timeout. It means, that while we are in wait, it does not matter, if network make progress or not, next timer will be created only after timeout. So protocol can't guarantee that new round will timeout exactly after ``tick`` time, it can take up to `` 2*tick`` to timeout.
 
-If current round is not created for some reason last finalized round is used instead and current round is set to last finalized round. In general it is not a good idea to make progression backwards, but we can.
+If current round is not created for some reason, last finalized round is used instead and current round is set to last finalized round. In general it is not a good idea to make progression backwards, but we do.
 
 #### Timer
 Timer is initiated with 4 seconds but after first timeout is recalculated
@@ -237,10 +237,9 @@ if r.vrfShare != nil {
 #### Hard timeout
 When hard timeout happens current round is restarted.
 1. Miner loads LFB from sharder if don't have one
-2. Create round if needed and update round seed for lfb 
+2. Creates round if needed and updates round seed for lfb 
 3. Resend lfb to sharders if miner is ahead
-4. We are looking for the first nect to lfb round where neither we nor other miners have notarized block, or other miner's block has different to ours block seed or notarized block has zero seed. We restart this round starting from VRF phase 
-
+4. We are looking for the first next round to lfb, where neither we nor other miners have notarized block, or other miner's block has different to ours block seed, or notarized block has zero seed. We restart this round starting from VRF phase 
 
 ```go
 mc.ensureLatestFinalizedBlocks(ctx)
@@ -274,12 +273,12 @@ if xrhnb == nil ||
 #### FinalizeRoundWorker
 Finalize round worker listens to ``finalizedRoundsChannel`` and processes round finalizations. 
 
-1. Compute block to finalize
-2. Collect all blocks between this block and last finalized block
-3. Perform view change
-4. Send block for finalization
-4. Prune chain
-5. If round of block to finalize (computed in 1) is less than last finalized block miner reverts lfb and sets computed block as lfb. 
+1. Computes block to finalize
+2. Collects all blocks between this block and last finalized block
+3. Performs view change
+4. Sends block for finalization
+4. Prunes chain
+5. If round of block to finalize (computed in 1) is less than last finalized block, miner reverts lfb and sets computed block to lfb. 
 ```go
 lfb := c.ComputeFinalizedBlock(ctx, plfb.Round, r)
 for b := lfb; b != nil && b.Hash != plfb.Hash; b = b.PrevBlock {
@@ -293,10 +292,10 @@ c.PruneChain(ctx, frchain[len(frchain)-1])
 #### FinalizedBlockWorker
 1. Sharders try to repair their chain
 2. Updates block's state from other miner or sharders if needed
-3. Save block state changes and rebase state
-4. Update latest finalized block
-5. Update miners/sharder finalzied block
-6. Prune dead blocks
+3. Saves block state changes and rebases state
+4. Updates latest finalized block
+5. Updates miners/sharder finalzied block
+6. Prunes dead blocks
 
 ```go
 fb := <-c.finalizedBlocksChannel
