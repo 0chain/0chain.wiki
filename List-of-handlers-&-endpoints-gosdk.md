@@ -1,5 +1,3 @@
-# List of endpoints
-
 List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, Chain.
 
 
