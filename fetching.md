@@ -3,7 +3,7 @@
 |------------------------------|-------------|-----------------------------|---------|
 |**SetupX2MRequestors**|
 | MinerNotarizedBlockRequestor | *block.Block| miners threshold (2/3), take first| by hash |
-|BlockStateChangeRequestor|*block.StateChange|miners threshold (2/3), take only first|rsc.Block != b.Hash; b.ClientStateHash, rsc.Hash; root == nil |
+|BlockStateChangeRequestor|*block.StateChange|miners threshold (2/3), take first|rsc.Block != b.Hash; b.ClientStateHash, rsc.Hash; root == nil |
 |PartialStateRequestor|*state.PartialState|miners threshold, take first|bytes.Compare(key, rps.Hash); root == nil| |
 |StateNodesRequestor|*state.Nodes|miners,sharders threshold, take first| - |
 |**SetupX2SRequestors**|
@@ -17,7 +17,7 @@
 |BlockRequestor|-|-|-|
 |**SetupS2SRequestors**|
 |LatestRoundRequestor|-|-|-|
-|RoundRequestor|*round.Round|all sharders, take one|only formal|
+|RoundRequestor|*round.Round|all sharders, take first|only formal|
 |BlockRequestor|*block.Block|distinct|validate|
 |BlockSummaryRequestor|*block.BlockSummary|all sharders, take first| - |
 |RoundSummariesRequestor|*RoundSummaries| all sharders, take first| - |
