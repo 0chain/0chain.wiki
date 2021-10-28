@@ -200,6 +200,9 @@ The main goal of this phase is to verify notarization block and transit to the n
 	mc.StartNextRound(ctx, mr) // start next or skip
 ```
 
+### NotarizationProcessWorker
+
+
 ### RoundWorker
 Round worker runs round timer and reacts to round timeouts accordingly. Worker is responsible for processing two main types of timeouts: soft and hard. Every ``conf.round_restart_mult``(set to 2 by default) timeout is processed like hard, all others starting from 0 like soft.
 
