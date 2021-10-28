@@ -263,6 +263,214 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       </td>
     </tr>
     <!--  -->
+    <tr>
+      <td> separator == more goes between </td>
+      <td> ==== </td>
+      <td> ==== </td>
+      <td> ==== </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/" + StorageSmartContractAddress + "/getConfig"`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1144">GetStorageSCConfig()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L645">GetStorageSCConfig()</a></li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/" + StorageSmartContractAddress + "/getChallengePoolStat"`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1153">GetChallengePoolInfo()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L593">GetChallengePoolInfo()</a></li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/" + StorageSmartContractAddress + "/allocation"`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1165">GetAllocation()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L764">GetAllocation()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/zboxutil/http.go#L277">NewAllocationRequest()</a></li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/" + StorageSmartContractAddress + "/allocations"`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1177">GetAllocations()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L795">GetAllocationsForClient()</a></li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/" + StorageSmartContractAddress + "/getReadPoolStat"`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1192">GetReadPoolInfo()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L206">GetReadPoolInfo()</a> to re-check</li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/" + StorageSmartContractAddress + "/getStakePoolStat"`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1208">GetStakePoolInfo()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L351">GetStakePoolInfo()</a> to re-check</li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/" + StorageSmartContractAddress + "/getUserStakePoolStat"`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1220">GetStakePoolUserInfo()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L384">GetStakePoolUserInfo()</a> to re-check</li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/" + StorageSmartContractAddress + "/getblobbers"`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1235">GetBlobbers()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L680">GetBlobbers()</a> to re-check</li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/" + StorageSmartContractAddress + "/getBlobber"`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1245">GetBlobber()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L709">GetBlobber()</a> to re-check</li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/" + StorageSmartContractAddress + "/getWritePoolStat"`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1258">GetWritePoolInfo()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L506">GetWritePoolInfo()</a> to re-check</li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
   </tbody>
 </table>
 
