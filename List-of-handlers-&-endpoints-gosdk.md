@@ -1,4 +1,4 @@
-List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, Chain.
+List of endpoints that makes requests from `0chain/gosdk` pkg `zcncore` to Miners, Sharders, Chain.
 
 
 ## gosdk calls to Miners
@@ -61,7 +61,6 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/ed1e596b686cafe5204699267aa636bcee7fa5cf/core/transaction/entity.go#L206">SendTransactionSync()</a></li>
           <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/transaction.go#L212">submitTxn()</a></li>
         </ul>
       </td>
@@ -98,8 +97,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/ed1e596b686cafe5204699267aa636bcee7fa5cf/zcncore/transaction.go#L512">getTransactionConfirmation()</a></li>
-          <li><a href="https://github.com/0chain/gosdk/blob/ed1e596b686cafe5204699267aa636bcee7fa5cf/core/transaction/entity.go#L233">VerifyTransaction()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/transaction.go#L500">getTransactionConfirmation()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -118,7 +116,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/ed1e596b686cafe5204699267aa636bcee7fa5cf/zcncore/wallet.go#L655">getBalanceFromSharders()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L602">getBalanceFromSharders()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -137,7 +135,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/ed1e596b686cafe5204699267aa636bcee7fa5cf/zcncore/wallet.go#L800">GetLockConfig()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L747">GetLockConfig()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -156,7 +154,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/ed1e596b686cafe5204699267aa636bcee7fa5cf/zcncore/wallet.go#L810">GetLockedTokens()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L757">GetLockedTokens()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -175,8 +173,8 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/ed1e596b686cafe5204699267aa636bcee7fa5cf/zcncore/transaction.go#L675">GetBlockByRound()</a></li>
-          <li><a href="https://github.com/0chain/gosdk/blob/ed1e596b686cafe5204699267aa636bcee7fa5cf/zcncore/transaction.go#L793">getBlockInfoByRound()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/transaction.go#L663">GetBlockByRound()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/transaction.go#L781">getBlockInfoByRound()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -195,7 +193,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/ed1e596b686cafe5204699267aa636bcee7fa5cf/zcncore/transaction.go#L743">GetMagicBlockByNumber()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/transaction.go#L731">GetMagicBlockByNumber()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -214,7 +212,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/ed1e596b686cafe5204699267aa636bcee7fa5cf/zcncore/transaction.go#L562">GetLatestFinalized()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/transaction.go#L550">GetLatestFinalized()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -233,7 +231,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/ed1e596b686cafe5204699267aa636bcee7fa5cf/zcncore/transaction.go#L603">GetLatestFinalizedMagicBlock()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/transaction.go#L591">GetLatestFinalizedMagicBlock()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -252,7 +250,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/ed1e596b686cafe5204699267aa636bcee7fa5cf/zcncore/transaction.go#L650">GetChainStats()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/transaction.go#L638">GetChainStats()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -264,11 +262,157 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
     </tr>
     <!--  -->
     <tr>
-      <td> separator == more goes between </td>
-      <td> ==== </td>
-      <td> ==== </td>
-      <td> ==== </td>
+      <!-- enpoint -->
+      <td>`/v1/screst/` + VestingSmartContractAddress + `/getConfig`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L937">GetVestingSCConfig()</a></li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
     </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/` + VestingSmartContractAddress + `/getPoolInfo`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L902">GetVestingPoolInfo()</a></li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/` + MinerSmartContractAddress + `/nodeStat`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L994">GetMinerSCNodeInfo()</a></li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/` + MinerSmartContractAddress + `/nodePoolStat`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L1006">GetMinerSCNodePool()</a></li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/` + MinerSmartContractAddress + `/configs`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L1070">GetMinerSCConfig()</a></li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/` + MinerSmartContractAddress + `/getUserPools`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L1032">GetMinerSCUserInfo()</a></li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/` + MinerSmartContractAddress + `/getMinerList`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L975">GetMiners()</a></li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/` + MinerSmartContractAddress + `/getSharderList`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L985">GetSharders()</a></li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
     <!--  -->
     <tr>
       <!-- enpoint -->
@@ -278,8 +422,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1144">GetStorageSCConfig()</a></li>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L645">GetStorageSCConfig()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L1083">GetStorageSCConfig()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -298,8 +441,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1153">GetChallengePoolInfo()</a></li>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L593">GetChallengePoolInfo()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L1093">GetChallengePoolInfo()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -318,9 +460,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1165">GetAllocation()</a></li>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L764">GetAllocation()</a></li>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/zboxutil/http.go#L277">NewAllocationRequest()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L1105">GetAllocation()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -339,8 +479,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1177">GetAllocations()</a></li>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L795">GetAllocationsForClient()</a></li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L1117">GetAllocations()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -359,8 +498,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1192">GetReadPoolInfo()</a></li>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L206">GetReadPoolInfo()</a> to re-check</li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L1132">GetReadPoolInfo()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -379,8 +517,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1208">GetStakePoolInfo()</a></li>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L351">GetStakePoolInfo()</a> to re-check</li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L1148">GetStakePoolInfo()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -399,8 +536,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1220">GetStakePoolUserInfo()</a></li>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L384">GetStakePoolUserInfo()</a> to re-check</li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L1160">GetStakePoolUserInfo()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -419,8 +555,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1235">GetBlobbers()</a></li>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L680">GetBlobbers()</a> to re-check</li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L1175">GetBlobbers()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -439,8 +574,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1245">GetBlobber()</a></li>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L709">GetBlobber()</a> to re-check</li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L1185">GetBlobber()</a></li>
         </ul>
       </td>
       <!-- handler url -->
@@ -459,8 +593,7 @@ List of endpoints that makes requests from `0chain/gosdk` to Miners, Sharders, C
       <!-- client calls -->
       <td>
         <ul>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zcncore/wallet.go#L1258">GetWritePoolInfo()</a></li>
-          <li><a href="https://github.com/0chain/gosdk/blob/b12cbeabeb8f26e5a4fa7cd945174b41d9936758/zboxcore/sdk/sdk.go#L506">GetWritePoolInfo()</a> to re-check</li>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L1198">GetWritePoolInfo()</a></li>
         </ul>
       </td>
       <!-- handler url -->
