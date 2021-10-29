@@ -1,0 +1,38 @@
+————————————————————
+Attack round transfer
+————————————————————
+//Attack VRF and ``GetBlockToExtend()``. If adversarial can force network to create VRF, it will force generators to propose. To propose, they will need ``NotarizedBlock`` from previous rounds, if they have none, they should query miners. Miners won’t have any and won’t answer. (Peter hardcoded check for HNB==nil -> return, seems like it can prevent proposing at all, since it is called in computeRoundRandomSeed). Note: it takes at least 2δ + Δ to transfer to new round via (VRF->RRS->Propose->Notarization)
+(T0) Replica_0(Adv): send VRF_Share0_0 #normal send
+(T0) Replica_0(Adv): send VRF_Share1_0
+(T0 + δ) Replica_i: send VRF_Share1_i
+(T0 + 2δ) Replica_i: create RRS_1
+(T0 + 2δ) Generator_j: Propose Block0_j, query HNB_0
+(T0 + 2δ) Replica_0(Adv): send VRF_Share2_0
+(T0 + 3δ) Replica_i: send VRF_Share2_i
+(T0 + 4δ) Replica_i: create RRS_2
+(T0 + 4δ) Generator_j: Propose Block2_j, query HNB_1
+
+//Protocol tells to verify all messages on the same rank, alas we don’t follow protocol and vote for only one top ranked block.
+//Propose different block for every replica, this round should achieve notarization (with different block equality proof, not implemented yet)
+(T0) Leader_0(Adv): send Proposal0_i to Replica_i i= notarization_threshold
+(T0 + δ + Δ) Replica_i: send VerificationTicket0_i 
+
+//check no depletion, all first j leaders are adversarial, they send different blocks to different replicas but not enough for notarization
+(T0) Leader_0(Adv): send Proposalj_i to Replica_i, j= f , 0 < i < notarization_threshold
+(T0 + δ + Δ) Replica_i: send VerificationTicket0_i 
+
+//check that proposer can’t break single block 
+(T0) Leader_0:  send Proposal0_0
+(T0 + δ + Δ) Replica_i: send Verification_0
+(T0 + 2δ + Δ) Leader_0: send Proposal0_1
+(T0 + 3δ + Δ) Replica_i: send Notarization0_0 #ignore Proposal0_1
+
+//check make progress for time out leader
+(T0) Leader_0:  hangs
+(T0) Leader_1:  send Proposal0_1
+(T0 + δ + Δ) Replica_i: send Verification0_1 
+
+//check make progress for adversarial leader
+(T0) Leader_0:  send Proposal0_0 for replica j , 0 <= j <1/2f
+(T0) Leader_1:  send Proposal0_1
+(T0 + δ + Δ) Replica_i: send Verification0_0 
