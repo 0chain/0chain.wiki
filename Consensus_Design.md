@@ -64,7 +64,7 @@ Main goal of verification stage is to verify best ranked proposal and broadcast 
 - at first miner collects blocks for verification and starts the timer 
 - after timer is done, miner selects top ranked collected block and votes for it
 
-In theory, this stage should be done optimistically and if top ranked proposal is received miner should vote for it immediately and wait for delta only in case it should switch to the next rank. Instead we use dynamically calculated Delta for every waiting interval and probably is a sophisticated delay that should be eliminated in the future.
+In theory, this stage should be done optimistically and if top ranked proposal is received miner should vote for it immediately and wait for delta only in case it should switch to the next rank or same ranked block is received. Instead we use dynamically calculated Delta for each waiting interval and probably should be eliminated in the future. After voting for the first block, we process every new block on the same or higher level. It is not obvious why we do not vote for every block on the same rank, since we can never create notarization here.
 
 1. Start round for new block if not exist _(this logic might be faulty since we should know seed to verify proposed block's seed)_
 2. Validate block
