@@ -215,6 +215,11 @@ the max_mint. It's measured in tokens. The mints are
 There is `minetd` field in the _mn-config_ zwallet command that shows amount
 of tokens minted by Miner SC for current time.
 
+#### Fee exempt transactions
+The following transactions are exempt from fees: `add_miner`, `miner_health_check`, `add_sharder`,
+`sharder_health_check`, `contributeMpk`, `sharder_keep`, `shareSignsOrShares` and `wait`.   
+
+
 # Stake pools lifecycle.
 
 When a stake pool created it becomes PENDING. Next View Change it becomes
