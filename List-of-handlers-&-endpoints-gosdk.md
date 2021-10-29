@@ -29,7 +29,7 @@ List of endpoints that makes requests from `0chain/gosdk` pkg `zcncore` to Miner
       <!-- handler url -->
       <td>
         <ul>
-          <li> - </li>
+          <li><a href="https://github.com/0chain/0chain/blob/0fb488c2a7d7e72f70c505b1292f43256e30b41b/code/go/0chain.net/chaincore/client/handler.go#L18">PutClient()</a></li>
         </ul>
       </td>
     </tr>
