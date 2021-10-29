@@ -262,6 +262,13 @@ List of endpoints that makes requests from `0chain/gosdk` pkg `zcncore` to Miner
     </tr>
     <!--  -->
     <tr>
+      <td style='text-align:center; vertical-align:middle'> = </td>
+      <td style='text-align:center; vertical-align:middle'> = </td>
+      <td style='text-align:center; vertical-align:middle'> = </td>
+      <td style='text-align:center; vertical-align:middle'> = </td>
+    </tr>
+    <!--  -->
+    <tr>
       <!-- enpoint -->
       <td>`/v1/screst/` + VestingSmartContractAddress + `/getConfig`</td>
       <!-- method -->
@@ -298,6 +305,33 @@ List of endpoints that makes requests from `0chain/gosdk` pkg `zcncore` to Miner
         </ul>
       </td>
     </tr>
+    <!--  -->
+    <tr>
+      <!-- enpoint -->
+      <td>`/v1/screst/` + VestingSmartContractAddress + `/getClientPools`</td>
+      <!-- method -->
+      <td>GET</td>
+      <!-- client calls -->
+      <td>
+        <ul>
+          <li><a href="https://github.com/0chain/gosdk/blob/014599113a000183afc9b01a2372916f146363d4/zcncore/wallet.go#L916">GetVestingClientList()</a></li>
+        </ul>
+      </td>
+      <!-- handler url -->
+      <td>
+        <ul>
+          <li> - </li>
+        </ul>
+      </td>
+    </tr>
+    <!--  -->
+    <tr>
+      <td style='text-align:center; vertical-align:middle'> = </td>
+      <td style='text-align:center; vertical-align:middle'> = </td>
+      <td style='text-align:center; vertical-align:middle'> = </td>
+      <td style='text-align:center; vertical-align:middle'> = </td>
+    </tr>
+    <!--  -->
     <!--  -->
     <tr>
       <!-- enpoint -->
@@ -413,6 +447,12 @@ List of endpoints that makes requests from `0chain/gosdk` pkg `zcncore` to Miner
       </td>
     </tr>
     <!--  -->
+    <tr>
+      <td style='text-align:center; vertical-align:middle'> = </td>
+      <td style='text-align:center; vertical-align:middle'> = </td>
+      <td style='text-align:center; vertical-align:middle'> = </td>
+      <td style='text-align:center; vertical-align:middle'> = </td>
+    </tr>
     <!--  -->
     <tr>
       <!-- enpoint -->
