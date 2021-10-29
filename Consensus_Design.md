@@ -152,33 +152,12 @@ In theory, we can collect tickets for next rounds, we still do not know how to v
 ```
 
 #### HandleNotarizationMessage(ctx, bmsg)
-The main goal of this phase is to verify notarization and transit to new round
+Notarization message is processed in to stages: ``HandleNotarizationMessage`` handler adds message to channel and then ``HandleNotarizationWorker`` processes messages sequentially.
 
-1. If miner has no round, retry message _(might be faulty logic)_. In theory, we should create new round, get block from network and force transit to the new round.
-2. If miner has no block, get it from network async _(probably we should load it sync)_
-3. Miner merges verification tickets from notarization and checks block for notarization itself
-4. Transit to the next round if everything is correct
+The main goal of this phase is to add message to channel
+
 ```go
-	var r = mc.GetMinerRound(not.Round)
-	if r == nil {
-		msg.Retry(mc.blockMessageChannel)
-                return
-        }
-
-	var b, err = mc.GetBlock(ctx, not.BlockID)
-	if err != nil {
-		go mc.GetNotarizedBlock(ctx, not.BlockID, not.Round)
-		return
-	}
-	//go mc.MergeNotarization(ctx, r, b, vts)
-        go(
-                mc.VerifyTickets(ctx, b.Hash, vts, r.GetRoundNumber());
-		mc.MergeVerificationTickets(b, vts)
-
-	        mc.SetRandomSeed(r, seed)
-	        go mc.SendNotarization(context.Background(), b)
-	        go mc.startNextRoundNotAhead(common.GetRootContext(), r) //increments round and sends VRFShare
-        )
+mc.notarizationBlockProcessC <- not:
 ```
 
 #### HandleNotarizedBlockMessage(ctx, bmsg)
@@ -201,6 +180,25 @@ The main goal of this phase is to verify notarization block and transit to the n
 ```
 
 ### NotarizationProcessWorker
+The main goal of this worker is to process notarizations and transfer to the new round
+
+1. If miner has no block, get it from network async
+2. Miner merges verification tickets from notarization and checks block for notarization itself
+3. Transit to the next round if everything is correct
+```go
+	var b, err = mc.GetBlock(ctx, not.BlockID)
+	if err != nil {
+		go mc.GetNotarizedBlock(ctx, not.BlockID, not.Round)
+		return
+	}
+        mc.VerifyTickets(ctx, b.Hash, vts, r.GetRoundNumber());
+	mc.MergeVerificationTickets(b, vts)
+        mc.AddNotarizedBlock(ctx, r, b)
+        mc.SetRandomSeed(r, seed)
+        go mc.SendNotarization(context.Background(), b)
+        go mc.startNextRoundNotAhead(common.GetRootContext(), r) //increments round and sends VRFShare
+
+```
 
 
 ### RoundWorker
