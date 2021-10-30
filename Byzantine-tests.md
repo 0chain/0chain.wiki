@@ -43,3 +43,51 @@ Attack round transfer
 (T0) Leader_1:  send Proposal0_1
 (T0 + δ + Δ) Replica_i: send Verification0_0 
 ```
+```
+//No deterministic finality for f
+(T0) Leader_0: send Proposal0_0 Proposal0_1 
+(T0 + δ + Δ) Replica_i: send Verification0_0 Verification0_1
+(T0 + 3δ + Δ) Leader_1: Proposal1_0(block0_0)  Proposal1_1(block0_1)
+(T0 + 3δ + 2Δ) Replica_i: send Verification1_0 Verification1_1
+. . . (f)
+```
+```
+//Verify not existent block, this should work fine, since we only formally verify verification_tickets
+(T0) Leader_0: send Verification0_X
+(T0 + δ) Replica_0: verify and forget
+```
+```
+//resend past messages
+```
+```
+//send blocks several rounds from the future with no RRS for that round
+```
+————————————————————
+Attack restart
+————————————————————
+
+————————————————————
+Attack fetching
+————————————————————
+```
+//fetching, the first to response is malicious
+```
+```
+//exploit bad validation
+```
+```
+//withheld data
+```
+
+————————————————————
+Attack delayed (woken) proposer
+————————————————————
+```
+//Missing notarization on this round
+```
+————————————————————
+Dynamic attacks
+————————————————————
+```
+//delaying connection between B and C with A malicious center
+```
