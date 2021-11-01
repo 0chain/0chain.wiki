@@ -103,7 +103,7 @@ List of endpoints that makes requests from `0chain/gosdk` pkg `zcncore` to Miner
       <!-- handler url -->
       <td>
         <ul>
-          <li> - </a></li>
+          <li> <a href="https://github.com/0chain/0chain/blob/15b1511a03e10fa38c8a55fd4a12ab71e627f2b4/code/go/0chain.net/sharder/handler_main.go#L16"> TransactionConfirmationHandler() </a></li>
         </ul>
       </td>
     </tr>
@@ -122,7 +122,7 @@ List of endpoints that makes requests from `0chain/gosdk` pkg `zcncore` to Miner
       <!-- handler url -->
       <td>
         <ul>
-          <li> - </a></li>
+          <li> <a href="https://github.com/0chain/0chain/blob/15b1511a03e10fa38c8a55fd4a12ab71e627f2b4/code/go/0chain.net/chaincore/chain/state_handler.go#L104"> GetBalanceHandler() </a></li>
         </ul>
       </td>
     </tr>
@@ -180,7 +180,7 @@ List of endpoints that makes requests from `0chain/gosdk` pkg `zcncore` to Miner
       <!-- handler url -->
       <td>
         <ul>
-          <li> - </li>
+          <li> <a href="https://github.com/0chain/0chain/blob/15b1511a03e10fa38c8a55fd4a12ab71e627f2b4/code/go/0chain.net/sharder/handler.go#L32"> BlockHandler()</a> </li>
         </ul>
       </td>
     </tr>
@@ -199,7 +199,7 @@ List of endpoints that makes requests from `0chain/gosdk` pkg `zcncore` to Miner
       <!-- handler url -->
       <td>
         <ul>
-          <li> - </li>
+          <li> <a href="https://github.com/0chain/0chain/blob/15b1511a03e10fa38c8a55fd4a12ab71e627f2b4/code/go/0chain.net/sharder/handler.go#L87"> MagicBlockHandler()</a> </li>
         </ul>
       </td>
     </tr>
@@ -218,7 +218,7 @@ List of endpoints that makes requests from `0chain/gosdk` pkg `zcncore` to Miner
       <!-- handler url -->
       <td>
         <ul>
-          <li> - </li>
+          <li> <a href="https://github.com/0chain/0chain/blob/783a3c5ded55d1be443b9aa8d581e4d9a8abfe01/code/go/0chain.net/chaincore/chain/handler.go#L48"> LatestFinalizedBlockHandler()</li>
         </ul>
       </td>
     </tr>
@@ -237,7 +237,7 @@ List of endpoints that makes requests from `0chain/gosdk` pkg `zcncore` to Miner
       <!-- handler url -->
       <td>
         <ul>
-          <li> - </li>
+          <li> <a href="https://github.com/0chain/0chain/blob/783a3c5ded55d1be443b9aa8d581e4d9a8abfe01/code/go/0chain.net/chaincore/chain/handler_main.go#L17"> LatestFinalizedMagicBlockHandler() </li>
         </ul>
       </td>
     </tr>
@@ -256,7 +256,7 @@ List of endpoints that makes requests from `0chain/gosdk` pkg `zcncore` to Miner
       <!-- handler url -->
       <td>
         <ul>
-          <li> - </li>
+          <li> <a href="https://github.com/0chain/0chain/blob/15b1511a03e10fa38c8a55fd4a12ab71e627f2b4/code/go/0chain.net/sharder/handler.go#L108">ChainStatsHandler()</a> </li>
         </ul>
       </td>
     </tr>
