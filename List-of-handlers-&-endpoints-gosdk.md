@@ -48,7 +48,7 @@ List of endpoints that makes requests from `0chain/gosdk` pkg `zcncore` to Miner
       <!-- handler url -->
       <td>
         <ul>
-          <li> - </li>
+          <li> <a href="https://github.com/0chain/0chain/blob/staging/code/go/0chain.net/chaincore/client/handler.go#L27">GetClientHandler()</a> </li>
         </ul>
       </td>
     </tr>
@@ -67,7 +67,7 @@ List of endpoints that makes requests from `0chain/gosdk` pkg `zcncore` to Miner
       <!-- handler url -->
       <td>
         <ul>
-          <li> - </li>
+          <li> <a href="https://github.com/0chain/0chain/blob/staging/code/go/0chain.net/chaincore/chain/handler.go#L1205"> PutTransaction()</a> </li>
         </ul>
       </td>
     </tr>
