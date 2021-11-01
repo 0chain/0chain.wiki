@@ -1,3 +1,14 @@
+## Notation
+
+- **Leader**. Generator with top rank, that should produce notarized block if honest
+- **Replica**. Node that is not generator in current round
+- **Adversarial**. Node that don't follow the rules
+- **Proposal**. Block that sent by generator for verification
+- **HNB**. Highest notarized block
+- **T0**. Start time
+- δ. Network latency and time needed to create and process message.
+- Δ. Time needed to collect proposals for verification
+
 ## Attack round transfer
 ```
 //Attack VRF and ``GetBlockToExtend()``. If adversarial can force network to create VRF, it will force generators to propose. To propose, they will need ``NotarizedBlock`` from previous rounds, if they have none, they should query miners. Miners won’t have any and won’t answer. (Peter hardcoded check for HNB==nil -> return, seems like it can prevent proposing at all, since it is called in computeRoundRandomSeed). Note: it takes at least 2δ + Δ to transfer to new round via (VRF->RRS->Propose->Notarization)
