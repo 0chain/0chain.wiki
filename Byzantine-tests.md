@@ -1,6 +1,4 @@
-————————————————————
-Attack round transfer
-————————————————————
+## Attack round transfer
 ```
 //Attack VRF and ``GetBlockToExtend()``. If adversarial can force network to create VRF, it will force generators to propose. To propose, they will need ``NotarizedBlock`` from previous rounds, if they have none, they should query miners. Miners won’t have any and won’t answer. (Peter hardcoded check for HNB==nil -> return, seems like it can prevent proposing at all, since it is called in computeRoundRandomSeed). Note: it takes at least 2δ + Δ to transfer to new round via (VRF->RRS->Propose->Notarization)
 (T0) Replica_0(Adv): send VRF_Share0_0 #normal send
@@ -62,13 +60,11 @@ Attack round transfer
 ```
 //send blocks several rounds from the future with no RRS for that round
 ```
-————————————————————
-Attack restart
-————————————————————
 
-————————————————————
-Attack fetching
-————————————————————
+## Attack restart
+
+## Attack fetching
+
 ```
 //fetching, the first to response is malicious
 ```
@@ -79,15 +75,13 @@ Attack fetching
 //withheld data
 ```
 
-————————————————————
-Attack delayed (woken) proposer
-————————————————————
+## Attack delayed (woken) proposer
+
 ```
 //Missing notarization on this round
 ```
-————————————————————
-Dynamic attacks
-————————————————————
+
+## Dynamic attacks
 ```
 //delaying connection between B and C with A malicious center
 ```
