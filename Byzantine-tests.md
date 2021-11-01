@@ -67,9 +67,18 @@
 ```
 ```
 //resend past messages
+
+```
+
+```
+//Ignore proposal for 5 round in the future round, ignore it since no correct RRS
+(T0) Leader_0: send Notarization5_0
+(T0 + δ) Replica_0: ignore Notarization5_i
 ```
 ```
-//send blocks several rounds from the future with no RRS for that round
+//Ignore notarization (more than server_chain.lfb_ticket.ahead rounds ahead)
+(T0) Replica_i: send Notarization0_i
+(T0 + δ) Replica_0: process Notarization0_i, fetch block0_0
 ```
 
 ## Attack restart
@@ -87,11 +96,21 @@
 ```
 
 ## Attack delayed (woken) proposer
-
 ```
-//Missing notarization on this round
+//Ignore proposal when missed VRF phase and don't have RRS
+(T0) Leader_0: send Proposal0_0
+(T0 + δ) Replica_0(missed VRF): ignore Proposal0_0
 ```
-
+```
+//Collect verification when missed VRF phase and don't have RRS
+(T0) Replica_i: send Verification0_i
+(T0 + δ) Replica_0(missed VRF): collect Verification0_i, notarize
+```
+```
+//Process notarization when missed VRF phase and don't have RRS
+(T0) Replica_i: send Notarization0_i
+(T0 + δ) Replica_0(missed VRF): process Notarization0_i, fetch block0_0
+```
 ## Dynamic attacks
 ```
 //delaying connection between B and C with A malicious center
