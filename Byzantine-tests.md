@@ -6,8 +6,8 @@
 - **Proposal**. Block that sent by generator for verification
 - **HNB**. Highest notarized block
 - **T0**. Start time
-- δ. Network latency and time needed to create and process message.
-- Δ. Time needed to collect proposals for verification
+- **δ**. Network latency and time needed to create and process message.
+- **Δ**. Time needed to collect proposals for verification
 
 ## Attack round transfer
 ```
