@@ -81,7 +81,23 @@
 (T0 + δ) Replica_0: process Notarization0_i, fetch block0_0
 ```
 
-## Attack restart
+## Test restart
+
+```
+//Half of nodes are down, generator proposes but can't get enough verification tickets, restarts. Soon half of nodes get up and restarts round.
+(T0) Replica_i: down, 0<=i<1/2f
+(T0) Leader0_0: send Proposal0_0
+(T0 + δ + Δ) Replica_0: send VerificationTicket0_0
+(T0 + timeout) Replica_j: send VRFShare(timeout), 1/2f<j<=f
+(T0 + 4*timeout) Replica_i: get up, send VRFShare(timeout), 0<=i<1/2f
+(T0 + 4*timeout + δ): Leader0_1: send Proposal0_1
+```
+```
+//Malicious replicas start to send VRFShares for current round as if they get up after restart
+(T0) Leader_0: send Proposal0_0
+(T0 + δ) Replica_i(Adv): send VRFShare(timeout), 0<=i<1/3f
+(T0 + δ + Δ) Replica_j: send VerificationTicket0_j 
+```
 
 ## Attack fetching
 
