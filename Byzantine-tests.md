@@ -99,7 +99,7 @@
 (T0 + δ + Δ) Replica_j: send VerificationTicket0_j 
 ```
 
-## Attack fetching
+## Attack fetching 
 
 ```
 //fetching, the first to response is malicious
