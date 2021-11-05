@@ -146,6 +146,7 @@
 (T0 + δ) Replica_0(missed VRF): process Notarization0_i, fetch block0_0
 ```
 ## Dynamic attacks
-```
-//delaying connection between B and C with A malicious center
-```
+### Attack on broascast
+One of attacks that inspired by technic described [this post](https://decentralizedthoughts.github.io/2019-06-25-on-the-impossibility-of-byzantine-agreement-for-n-equals-3f-in-partial-synchrony/). If malicious node can connect honest ones through itself (see pic 1) and delay connection between them it is possible for him to make very tough to handle attacks. 
+![pic 1](https://decentralizedthoughts.github.io/uploads/dls-world3.jpg)
+We should keep in mind such attacks for the future, at first phase they are not easy to execute at all
