@@ -65,10 +65,6 @@
 (T0) Leader_0: send Verification0_X
 (T0 + δ) Replica_0: verify and forget
 ```
-```
-//resend past messages
-
-```
 
 ```
 //Ignore proposal for 5 round in the future round, ignore it since no correct RRS
@@ -98,6 +94,33 @@
 (T0 + δ) Replica_i(Adv): send VRFShare(timeout), 0<=i<1/3f
 (T0 + δ + Δ) Replica_j: send VerificationTicket0_j 
 ```
+
+## Resend past messages
+```
+//Miner sends previous proposed block used in notarized round with one/several blocks notarized in it to propose in new round
+(T0) Leader_0: send Proposal0_0, Proposal0_1
+(T0 + δ + Δ) Replica_j: send VerificationTicket0_j, VerificationTicket1_j  
+(T0 + 2δ + Δ) Replica_j: send Notarization0_0, Notarization0_1 
+(T0 + 3δ + Δ) Leader_1: send Proposal0_0
+(T0 + 4δ + Δ) Replica_j: reject Proposal0_0
+```
+```
+//Miner sends previous notarization used in notarized/finalized round in new round
+(T0) Replica_j: obtain Notarization0_0
+(T1) Leader_1: send Proposal1_0
+(T1 + δ + Δ) Replica_j: send VerificationTicket1_j  
+(T1 + 2δ + Δ) Replica_j: send Notarization1_1 
+(T1 + 3δ + Δ) Replica_j: reject Notarization0_0
+```
+```
+//Miner resends notarized block to sharders
+(T0) Leader_1: send Proposal1_0, Proposal1_1
+(T0 + δ + Δ) Replica_j: send VerificationTicket0_j, VerificationTicket1_j  
+(T0 + 2δ + Δ) Replica_j: send Notarization0_0, Notarization1_1 
+(T0 + 3δ + Δ) Replica_j: send NotarizedBlock0_0
+(T1) Replica_j: send NotarizedBlock0_0
+```
+
 
 ## Attack fetching 
 
