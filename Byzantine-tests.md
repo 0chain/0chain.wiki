@@ -101,14 +101,32 @@
 
 ## Attack fetching 
 
+|requestor|entity|test| 
+|------------------------------|-------------|--------------------|
+|**SetupX2MRequestors**|
+| MinerNotarizedBlockRequestor | *block.Block | forged, withheld, another |
+|BlockStateChangeRequestor|*block.StateChange | forged, withheld, another |
+|PartialStateRequestor|*state.PartialState| forged, withheld, another |
+|StateNodesRequestor|*state.Nodes| forged, withheld, another |
+|**SetupX2SRequestors**|
+|LatestFinalizedMagicBlockRequestor|*block.Block| forged, withheld, another |
+|FBRequestor|*block.Block| forged, withheld, another |
+|**SetupM2MRequestors**|
+|DKGShareSender| *bls.DKGKeyShare| forged, withheld, another |
+|ChainStartSender|*StartChain| forged, withheld, another |
+|**SetupM2SRequestors**|
+|MinerLatestFinalizedBlockRequestor|*block.Block| forged, withheld, another |
+|**SetupS2SRequestors**|
+|RoundRequestor|*round.Round|forged, withheld, another |
+|BlockRequestor|*block.Block| forged, withheld, another |
+|BlockSummaryRequestor|*block.BlockSummary| forged, withheld, another |
+|RoundSummariesRequestor|*RoundSummaries| forged, withheld, another |
+|BlockSummariesRequestor|*BlockSummaries| forged, withheld, another |
+
 ```
-//fetching, the first to response is malicious
-```
-```
-//exploit bad validation
-```
-```
-//withheld data
+//fetching q peers is executed in similar way, q is 1/10f
+(T0) Replica_0: query Replica_i/Sharder_i, 1<= i< q
+(T0 + δ) Replica_i(adv): send data (forged, withheld, another)
 ```
 
 ## Attack delayed (woken) proposer
