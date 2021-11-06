@@ -16,11 +16,11 @@
 (T0) Replica_0(Adv): send VRF_Share1_0
 (T0 + δ) Replica_i: send VRF_Share1_i
 (T0 + 2δ) Replica_i: create RRS_1
-(T0 + 2δ) Generator_j: Propose Block0_j, query HNB_0
+(T0 + 2δ) Leader_j: Propose Block0_j, query HNB_0
 (T0 + 2δ) Replica_0(Adv): send VRF_Share2_0
 (T0 + 3δ) Replica_i: send VRF_Share2_i
 (T0 + 4δ) Replica_i: create RRS_2
-(T0 + 4δ) Generator_j: Propose Block2_j, query HNB_1
+(T0 + 4δ) Leader_j: Propose Block2_j, query HNB_1
 ```
 ```
 //Protocol tells to verify all messages on the same rank, alas we don’t follow protocol and vote for only one top ranked block.
