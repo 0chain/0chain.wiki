@@ -60,11 +60,64 @@ Optimistic responsiveness hugely increase blockchain progress speed in case of h
 ### Protocol complexity
 In best case protocol uses O(n * n) messages at a speed of network latency. At worst case, protocol with a small improvement uses O(n^2) messages with O(f * Delta) latency. Look attack section for more details on worst cases [2](https://github.com/0chain/0chain/wiki/Consensus_Overview#literature),[3](https://github.com/0chain/0chain/wiki/Consensus_Overview#literature). 
 
-## Round restart
+## Finality
+Finalization is the consensus point of protocol, finalized block and all its predecessors can't be reverted and they are the same for all honest network participants. 
+Finalization is independent process and only needs information about notarized blocks. It uses several assumptions:
+- Synchrony. It is guaranteed, that network sends messages in δ
+- Liveness. At least one block is notarized in Δ+δ
 
-## Probabilistic finality
+### Synchrony
+Synchrony is the essence of finality protocol. It is needed to guarantee, that every honest replica knows all notarized blocks of round r1 at the moment they start to get notarization for round r2. Since r1 is now locked and can't be changed. Idea of lock-commit is very popular among consensus protocols and is used in Tendermint, Hotstuff and several others. Adversarial can't hide any fork it builds in shadow and reveal it eventually, since past round notarization set is locked.
 
+### Lock-commit
+Lock-commit together with synchrony guarantees that in round r2 (last notarized round) all honest replicas know what blocks were notarized in round r1 and that all honest replica this set is the same for every honest replica and it can't be modified anytime in the future. This fact simply means that all honest replicas has consensus on this set and to finalize block they need to chose single block deterministically. Since notarized blocks in r1 can have the same rank and can be extended by blocks in r2 in the future (we do not know r2 set yet) we finalize (commit) round r0. 
+
+### Block choice rule
+Dfinity do not have fork choice rule as Casper and Hotstuff, it uses another approach to choose single block to finalize. At the end of round r2, if all round r1 notarized blocks extend the same block B0 of round r0, then B0 is uniquely extendable and this block should be notarized. If there is no uniquely extendable block on round r0 than finalization do not happen. 
+
+Finalization will happen eventually even if it is not possible to determine single block on r-2 now. The proposal send by honest proposer with highest rank (Leader) is the only block that will be notarized on this round and will eventually be finalized (in 2 rounds from it's notarization)   
+
+### Another aproach
+It is possible to finalize only blocks proposed by honest leader as soon as they are single and do not look for uniquely extendable block. In theory it can be done on r-1 round when we locked notarized set, due to synchrony assumption all honest replicas will receive notarization. 
+
+If malicious leader withheld proposal from small part of nodes, these nodes can fetch this block later when they get notarization. 
+
+If malicious leader equivocates this round will only be finalized through finalization of its sibling. 
+
+### Rules
+There are several requirements for finalization to work correctly:
+1. As soon as the first notarization for round is received, notarization of previous round is finished and verifications should be discarded 
+2. Verification of round blocks stops at the same time
+3. Replica should verify every block of given rank
+
+### Known problems
+
+#### Trigger timeout
+If replica will not verify every block on top rank it got, malicious leader can simply trigger round restart.
+Attack is pretty simple: 
+
+Adversarial leader will equivocate and send different blocks to different replicas. Replicas will verify this round and lock this rank, they won't verify worse ranks or other blocks on this rank. Replicas won't get enough verifications to make notarization and transfer to the next round, so the only way to make transfer is restart. Dfinity uses another approach and after notarization phase time-outs they move to the next rank and so on, so in their case round will be delayed for f*Δ time.
+
+#### Delayed finalization
+If replica will verify every block on current round another attack is possible first discussed in [3](https://github.com/0chain/0chain/wiki/Consensus_Overview#literature)
+
+Adversarial leader will send two different blocks to replicas, replicas will notarize both blocks. In the next round new adversarial will generate 2 proposals that extend different notarizations and so on. At worst case finalization will be delayed for f rounds. Which is not critical but pretty annoying. Solution made together with Dfinity organization and proposed in [3](https://github.com/0chain/0chain/wiki/Consensus_Overview#literature) lay in adding proof that leader equivocates, it can be useful for slashing miners when PoS will be implemented.  
+
+```
+//No deterministic finality for f
+(T0) Leader_0: send Proposal0_0 Proposal0_1 
+(T0 + δ + Δ) Replica_i: send Verification0_0 Verification0_1
+(T0 + 3δ + Δ) Leader_1: Proposal1_0(block0_0)  Proposal1_1(block0_1)
+(T0 + 3δ + 2Δ) Replica_i: send Verification1_0 Verification1_1
+. . . (f)
+```
+
+####
+ Broken 
 ## Known attacks
+
+
+## Round restart
 
 ## Literature
 
