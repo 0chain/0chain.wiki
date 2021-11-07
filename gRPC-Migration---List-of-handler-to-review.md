@@ -2,14 +2,14 @@
 
 a list of endpoint handlers that are not clear what they receive or return.
 
-### Endpoint using `datastore.Entity` and return interface{}:
+### Endpoint using `datastore.Entity` and return `interface{}`:
 
 1 - `/v1/transaction/put` PR #643 [PutTransaction()](https://github.com/0chain/0chain/blob/staging/code/go/0chain.net/chaincore/chain/handler.go#L1205)
 
 2 - `/v1/client/put` PR #638 [PutClient()](https://github.com/0chain/0chain/blob/0fb488c2a7d7e72f70c505b1292f43256e30b41b/code/go/0chain.net/chaincore/client/handler.go#L18)
 
 
-### Endpoint return HTML body:
+### Endpoint return `HTML` body:
 
 1 - `/_chain_stats` PR #648 [ChainStatsWriter()](https://github.com/0chain/0chain/blob/05ce50412c5259ef4927966f80cfa66686f269a5/code/go/0chain.net/miner/handler.go#L35)
 
