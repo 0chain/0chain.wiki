@@ -61,6 +61,12 @@
 . . . (f)
 ```
 ```
+//Leader extends not notarized prev_block
+(T0) Leader_0: send Proposal0_0, extends not notarized prev_block
+(T0) Leader_1: send Proposal1_0
+(T0 + δ) Replica_0: reject Proposal0_, verify Proposal1_0
+```
+```
 //Verify not existent block, this should work fine, since we only formally verify verification_tickets
 (T0) Leader_0: send Verification0_X
 (T0 + δ) Replica_0: verify and forget
