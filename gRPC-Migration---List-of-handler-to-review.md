@@ -6,6 +6,8 @@ a list of endpoint handlers that are not clear what they receive or return.
 
 1 - `/v1/transaction/put` PR #643 [PutTransaction()](https://github.com/0chain/0chain/blob/staging/code/go/0chain.net/chaincore/chain/handler.go#L1205)
 
+actually this returns  `Transaction` from pkg `"0chain.net/chaincore/transaction"`
+
 2 - `/v1/client/put` PR #638 [PutClient()](https://github.com/0chain/0chain/blob/0fb488c2a7d7e72f70c505b1292f43256e30b41b/code/go/0chain.net/chaincore/client/handler.go#L18)
 
 3 - `/v1/clinet/get` PR #642 [GetClientHandler()](https://github.com/0chain/0chain/blob/staging/code/go/0chain.net/chaincore/client/handler.go#L27)
