@@ -35,9 +35,9 @@ All events are added to an `event` table, searchable on `BlockNumber`, `TxHash`,
 
 There is a `zwallet` command `events` for viewing this database table.
 ```shell
-./zwallet events --txHash  --filters "txHash, Type" --values "d0939e912851959637257573b08c748474f0dd0ebbc8e191e4f6ad69e4fdc7ac, 1" 
+./zwallet events --filters "txHash, Type" --values "d0939e912851959637257573b08c748474f0dd0ebbc8e191e4f6ad69e4fdc7ac, 1" 
 ```
-Which should return any error produced by the transaction with hash "d0939e912851959637257573b08c748474f0dd0ebbc8e191e4f6ad69e4fdc7ac"
+Where 1 indicates event.TypeError. This should return any error produced by the transaction with hash "d0939e912851959637257573b08c748474f0dd0ebbc8e191e4f6ad69e4fdc7ac"
 
 
 ### Blobber Table
