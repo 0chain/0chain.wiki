@@ -32,7 +32,8 @@ There are five searchable fields, plus one data field.
 ### Event Table
 
 All events are added to an `event` table, searchable on `BlockNumber`, `TxHash`, `Type`, `Tag` and `Index`. 
-There is a `zwallet` command `events` for viewing this database.
+
+There is a `zwallet` command `events` for viewing this database table.
 ```shell
 ./zwallet events --txHash  --filters "txHash, Type" --values "d0939e912851959637257573b08c748474f0dd0ebbc8e191e4f6ad69e4fdc7ac, 1" 
 ```
