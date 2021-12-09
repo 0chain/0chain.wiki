@@ -48,9 +48,15 @@
 ```
 ```
 //check make progress for adversarial leader
-(T0) Leader_0:  send Proposal0_0 for replica j , 0 <= j <1/2f
+(T0) Leader_0 (ad):  send Proposal0_0 for replica j , 0 <= j <1/3f
 (T0) Leader_1:  send Proposal0_1
-(T0 + δ + Δ) Replica_i: send Verification0_0 
+(T0 + δ + Δ) Replica_i: send Verification0_1 
+```
+```
+//check make no progress for adversarial leader
+(T0) Leader_0 (ad):  send Proposal0_0 for replica j , 0 <= j <1/2f
+(T0) Leader_1:  send Proposal0_1
+(T0 + δ + Δ) Replica_i: timeout
 ```
 ```
 //No deterministic finality for f
@@ -68,19 +74,21 @@
 ```
 ```
 //Verify not existent block, this should work fine, since we only formally verify verification_tickets
-(T0) Leader_0: send Verification0_X
-(T0 + δ) Replica_0: verify and forget
-```
-
-```
-//Ignore proposal for 5 round in the future round, ignore it since no correct RRS
-(T0) Leader_0: send Notarization5_0
-(T0 + δ) Replica_0: ignore Notarization5_i
+(T0) Replica_0: send Verification0_X
+(T0 + δ) Replica_1: check and forget
 ```
 ```
-//Ignore notarization (more than server_chain.lfb_ticket.ahead rounds ahead)
-(T0) Replica_i: send Notarization0_i
-(T0 + δ) Replica_0: process Notarization0_i, fetch block0_0
+//Notarize not existent block and fetch it
+(T0) Replica_i: send Verification_i_X  0<i<=2f/3 + 1
+(T0 + δ) Replica_1: fetch Block_i
+(T0 + 2*δ) Replica_1: send Notarization_i
+```
+```
+//Ignore proposal for 5 round in the future round, ignore it since not_ahead = 5, then receive lfb and start round
+(T0) Leader_0: send Notarization0_6
+(T0 + δ) Replica_0: ignore Notarization0_6
+(T0 + 2*δ) Sharder0: send LFB5_i to Replica_0
+T0 + 3*δ) Replica_0: send VRFShare0_7
 ```
 
 ## Test restart
@@ -103,7 +111,7 @@
 
 ## Resend past messages
 ```
-//Miner sends previous proposed block used in notarized round with one/several blocks notarized in it to propose in new round
+//Miner sends previous proposed block used in notarized round with one/several blocks notarized in it to propose in new round, rejected (already processed)
 (T0) Leader_0: send Proposal0_0, Proposal0_1
 (T0 + δ + Δ) Replica_j: send VerificationTicket0_j, VerificationTicket1_j  
 (T0 + 2δ + Δ) Replica_j: send Notarization0_0, Notarization0_1 
@@ -111,7 +119,7 @@
 (T0 + 4δ + Δ) Replica_j: reject Proposal0_0
 ```
 ```
-//Miner sends previous notarization used in notarized/finalized round in new round
+//Miner sends previous notarization used in notarized/finalized round in new round, rejected (already processed)
 (T0) Replica_j: obtain Notarization0_0
 (T1) Leader_1: send Proposal1_0
 (T1 + δ + Δ) Replica_j: send VerificationTicket1_j  
@@ -119,7 +127,7 @@
 (T1 + 3δ + Δ) Replica_j: reject Notarization0_0
 ```
 ```
-//Miner resends notarized block to sharders
+//Miner resends notarized block to sharders, it is rejected (already processed)
 (T0) Leader_1: send Proposal1_0, Proposal1_1
 (T0 + δ + Δ) Replica_j: send VerificationTicket0_j, VerificationTicket1_j  
 (T0 + 2δ + Δ) Replica_j: send Notarization0_0, Notarization1_1 
@@ -160,7 +168,7 @@
 
 ## Attack delayed (woken) proposer
 ```
-//Ignore proposal when missed VRF phase and don't have RRS
+//Ignore proposal when missed VRF phase and don't have RRS (can be future proposal)
 (T0) Leader_0: send Proposal0_0
 (T0 + δ) Replica_0(missed VRF): ignore Proposal0_0
 ```
