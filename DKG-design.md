@@ -81,7 +81,7 @@ type PhaseNode struct {
 Every time transition is made `PhaseNode.Phase` following actions are executed sequentially
 1. Phase transition function is executed
 2. Phase state function is executed
-3. `PhaseNode.Phase` is encrimented
+3. `PhaseNode.Phase` is incrimented
 
 ### Data
 Data created at MPT
