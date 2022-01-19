@@ -1,6 +1,6 @@
 # getBlobber
 
-CLI command zwallet 
+CLI command [zbox bl-info](https://github.com/0chain/zboxcli/blob/staging/README.md#detailed-blobber-information)
 
 Returns a row from the [blobber table](https://github.com/0chain/0chain/blob/staging/code/go/0chain.net/smartcontract/dbs/event/blobber.go#L12)
 ```go
