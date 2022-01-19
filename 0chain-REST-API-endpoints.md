@@ -57,7 +57,7 @@ These endpoints provide a view on the blockchain's [mkerkle patricia trie databa
 | allocation_min_lock          	|                                          	|                                                                                                        	|
 | openchallenges               	|                                          	|                                                                                                        	|
 | getchallenge                 	|                                          	|                                                                                                        	|
-| getblobbers                  	| ~returns the EDB blobber table~          	|                                                                                                        	|
+| getblobbers                  	| *returns the EDB blobber table*          	|   [zbox ls-blobbers](https://github.com/0chain/zboxcli#list-blobbers)                                                                                                      	|
 | [getBlobber](getBlobber)     	| returns a row from the EDB blobber table 	| [zbox bl-info](https://github.com/0chain/zboxcli/blob/staging/README.md#detailed-blobber-information)  	|
 | get_blobber_count            	|                                          	|                                                                                                        	|
 | get_blobber_total_stakes     	|                                          	|                                                                                                        	|
