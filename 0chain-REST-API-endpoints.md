@@ -42,33 +42,33 @@ These endpoints provide a view on the blockchain's [mkerkle patricia trie databa
 
 #### Storage endpoints
 
-| Endponts                     	| Description 	|
-|------------------------------	|-------------	|
-| getConfig                    	|             	|
-| latestreadmarker             	|             	|
-| get_mpt_key                  	|             	|
-| readmarkers                  	|             	|
-| count_ readmarkers           	|             	|
-| getWriteMarkers              	|             	|
-| read_redeem                  	|             	|
-| commit_connection            	|             	|
-| allocation                   	|             	|
-| allocations                  	|             	|
-| allocation_min_lock          	|             	|
-| openchallenges               	|             	|
-| getchallenge                 	|             	|
-| getblobbers                  	|             	|
-| getBlobber                   	|             	|
-| get_blobber_count            	|             	|
-| get_blobber_total_stakes     	|             	|
-| get_blobber_lat_long         	|             	|
-| getReadPoolStat              	|             	|
-| getReadPoolAllocBlobberStat  	|             	|
-| getWritePoolStat             	|             	|
-| getWritePoolAllocBlobberStat 	|             	|
-| getStakePoolStat             	|             	|
-| getUserStakePoolStat         	|             	|
-| getChallengePoolStat         	|             	|
+| Endponts                     	| Description                              	| Note                                                                                                   	|
+|------------------------------	|------------------------------------------	|--------------------------------------------------------------------------------------------------------	|
+| getConfig                    	|                                          	|                                                                                                        	|
+| latestreadmarker             	|                                          	|                                                                                                        	|
+| get_mpt_key                  	|                                          	|                                                                                                        	|
+| readmarkers                  	|                                          	|                                                                                                        	|
+| count_ readmarkers           	|                                          	|                                                                                                        	|
+| getWriteMarkers              	|                                          	|                                                                                                        	|
+| read_redeem                  	|                                          	|                                                                                                        	|
+| commit_connection            	|                                          	|                                                                                                        	|
+| allocation                   	|                                          	|                                                                                                        	|
+| allocations                  	|                                          	|                                                                                                        	|
+| allocation_min_lock          	|                                          	|                                                                                                        	|
+| openchallenges               	|                                          	|                                                                                                        	|
+| getchallenge                 	|                                          	|                                                                                                        	|
+| getblobbers                  	| ~returns the EDB blobber table~          	|                                                                                                        	|
+| [getBlobber](getBlobber)     	| returns a row from the EDB blobber table 	| [zbox bl-info](https://github.com/0chain/zboxcli/blob/staging/README.md#detailed-blobber-information)  	|
+| get_blobber_count            	|                                          	|                                                                                                        	|
+| get_blobber_total_stakes     	|                                          	|                                                                                                        	|
+| get_blobber_lat_long         	|                                          	|                                                                                                        	|
+| getReadPoolStat              	|                                          	|                                                                                                        	|
+| getReadPoolAllocBlobberStat  	|                                          	|                                                                                                        	|
+| getWritePoolStat             	|                                          	|                                                                                                        	|
+| getWritePoolAllocBlobberStat 	|                                          	|                                                                                                        	|
+| getStakePoolStat             	|                                          	|                                                                                                        	|
+| getUserStakePoolStat         	|                                          	|                                                                                                        	|
+| getChallengePoolStat         	|                                          	|                                                                                                        	||
 
 #### Vesting endpoints
 
