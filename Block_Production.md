@@ -1,6 +1,6 @@
 This page provides a detailed step-by-step process of our protocol for block production. 0Chain’s protocol is patterned after Dfinity[[4]](#resources); reviewing their design may offer insight into our own.
 
-Every miner has a secret public/private keypair given to it through the distributed key generation (DKG) process, as detailed in [Onboarding a New Miner or Sharder](0chain_miner_ob).
+Every miner has a secret public/private keypair given to it through the distributed key generation (DKG) process, as detailed in [Onboarding a New Miner or Sharder](https://github.com/0chain/0chain/wiki/Miner_or_Sharder_Onboarding).
 
 In every round, a miner takes the following steps:
 
@@ -27,7 +27,7 @@ message contains:
    - Block id.
    - Round number.
 
-8. The miner goes through the finalization process (described in [Block Finalization](0chain_block_finalization)) and begins a new round to work on the next block in the blockchain. 
+8. The miner goes through the finalization process (described in [Block Finalization](https://github.com/0chain/0chain/wiki/Block_Finalization)) and begins a new round to work on the next block in the blockchain. 
    Generators are ordered by the priority of their blocks for the round. If the highest priority miner fails to produce a block, the block produced by 
    the second highest priority is used, and so on until the lowest priority generator.
 
