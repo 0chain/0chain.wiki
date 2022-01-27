@@ -49,3 +49,7 @@ Other tables will be added in due course.
 ### Errors
 
 Any transaction that fails, will have emitted events cancelled and replaced with one TypeError event. This event can be queried later from the event database.
+
+### Proposed Event database structure
+
+![image](https://user-images.githubusercontent.com/6240686/151351698-f799ead6-f57f-452b-91d6-a9501d5d0660.png)
