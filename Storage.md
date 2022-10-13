@@ -24,7 +24,7 @@ A blobber may offer additional capacity at any time. However, capacity can only 
 
 When a blobber registers to provide storage, it specifies its total storage capacity, its pricing for both reads and writes, and the duration (max offer duration)for how long its pricing is valid. The duration starts from the timestamp of the transaction where the offer of storage was first made.
 
-Note that the blobber cannot offer storage immediately. First, there must be enough tokens staked to guarantee service, as discussed in [Service Providers, Staking and Delegates] . These tokens do not have to be staked by the blobber itself, although we expect that the blobber will provide at least some of the stake. Other clients may serve as delegates, staking tokens on behalf of the blobber and sharing in the rewards offered.
+Note that the blobber cannot offer storage immediately. First, there must be enough tokens staked to guarantee service, as discussed in [Service Providers, Staking and Delegates](https://github.com/0chain/0chain/wiki/Payment#service-providers-staking-and-delegates) . These tokens do not have to be staked by the blobber itself, although we expect that the blobber will provide at least some of the stake. Other clients may serve as delegates, staking tokens on behalf of the blobber and sharing in the rewards offered.
 
 The blobber goes through the same process when it wishes to expand or decrease the storage that it offers, increasing or decreasing the stake amount
 of tokens needed. A blobber can specify a capacity of 0 if they wish to stop providing storage altogether.
