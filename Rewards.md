@@ -6,9 +6,11 @@
 
 ## Block rewards
 
-Every round generator adds `blobber_block_rewards` transaction to the block, the only input parameter is a round for what calculation is triggered _(can we take round from the block itself?)_. 
+Every round generator adds `blobber_block_rewards` transaction to the block, the only input parameter is a round for what calculation is triggered _?can we take round from the block itself?_. 
 
+### Reward calculation
 Amount to be rewarded is calculated by formula:
+
 ```go
 	changeBalance := 1 - conf.block_reward_change_ratio
 	changePeriods := currentRound / conf.block_reward_change_ratio
@@ -24,7 +26,36 @@ current config values
       block_reward_change_ratio: 0.1
 ```
 
+### Active blobbers
 
+Active blobbers are chosen from partitions we created earlier. BlobberRewardNode is added to partition every time challenge is passed.For every `trigger_period: 30` new partition is created. _?how do we ensure that blobber is unique?_
+
+```go
+type BlobberRewardNode struct {
+	ID                string        `json:"id"` //blobberID
+	SuccessChallenges int           `json:"success_challenges"`
+	WritePrice        currency.Coin `json:"write_price"`
+	ReadPrice         currency.Coin `json:"read_price"`
+	TotalData         float64       `json:"total_data"`
+	DataRead          float64       `json:"data_read"`
+}
+```
+
+### Random seed
+Random seed is calculated using formula
+```golang
+	hashString := encryption.Hash(balances.GetTransaction().Hash + balances.GetBlock().PrevHash)
+	var randomSeed int64
+	randomSeed, err = strconv.ParseInt(hashString[0:15], 16, 64)
+	if err != nil {
+		return common.NewError("blobber_block_rewards_failed",
+			"error in creating seed"+err.Error())
+	}
+	r := rand.New(rand.NewSource(randomSeed))
+```
+
+### Reward distribution
+For every blobber in partition there weights are calculated using formula from white paper (Alfa, Gamma, Zetta). Reward amount then distributed among all the blobbers in the partition according to weights calculated before. Every blobber distributes its fraction of rewards according to standard algorithm among all the delegates _provide link to algo_
 
 ## Challenge rewards
 
