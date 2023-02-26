@@ -13,6 +13,7 @@
     + [Design](DKG-design)
   + [Payment](Payment)
   + [Storage](Storage)
+  + [Rewards](Rewards)
 - 0Chain Smart Contracts
   + [Miner SC](0chain_miner_sc)
   + [Storage SC](0chain_storage_sc)
