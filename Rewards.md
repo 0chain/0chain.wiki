@@ -55,7 +55,7 @@ Random seed is calculated using formula
 ```
 
 ### Reward distribution
-For every blobber in partition there weights are calculated using formula from white paper (Alfa, Gamma, Zetta). Reward amount then distributed among all the blobbers in the partition according to weights calculated before. Every blobber distributes its fraction of rewards according to standard algorithm among all the delegates _?provide link to algo?_
+For every blobber in partition there weights are calculated using formula from white paper (Alfa, Gamma, Zetta). Reward amount is distributed then among all the blobbers in the partition according to weights calculated before. Every blobber distributes its fraction of rewards according to standard algorithm among all the delegates _?provide link to algo?_
 
 ## Challenge rewards
 Every time challenge is passed blobber and validator are rewarded.
@@ -72,15 +72,22 @@ Reward is calculated based on time unit values. All the available for reward val
 	        reward = currency.Coin((dtu / rdtu) * float64(d.ChallengePoolIntegralValue))
 	        d.ChallengePoolIntegralValue -= reward
 ```
+Reward then is split in two part, blobberReward and validatorReward using provided in config ratio.
+```go
+        validatorsReward = reward * config.validator_reward
+        blobberReward = reward * (1 - config.validator_reward)
+```
+
 Reward value is also adjusted to the success rate of a blobber. If rewards are adjusted, difference is taken from challenge pool and burnt.
 ```go
         partial = float64(challenge.SuccessfulTickets) / float64(challenge.TotalValidators / 2)
-        blobberReward = reward * partial
+        blobberReward = blobberReward * partial
 ```
 
 ### Reward distribution
+Reward amount is distributed among all the blobbers evenly. Every blobber distributes its fraction of rewards according to standard algorithm among all the delegates _?provide link to algo?_
 
-
-# Validator rewards
+### Validator rewards
+Reward amount is distributed among all the validators evenly. Every validator distributes its fraction of rewards according to standard algorithm among all the delegates _?provide link to algo?_
 
 # Authorizer rewards
