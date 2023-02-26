@@ -8,7 +8,7 @@
 
 Every round generator adds `blobber_block_rewards` transaction to the block, the only input parameter is a round for what calculation is triggered _?can we take round from the block itself?_. 
 
-### Reward calculation
+### Reward amount calculation
 Amount to be rewarded is calculated by formula:
 
 ```go
@@ -55,9 +55,31 @@ Random seed is calculated using formula
 ```
 
 ### Reward distribution
-For every blobber in partition there weights are calculated using formula from white paper (Alfa, Gamma, Zetta). Reward amount then distributed among all the blobbers in the partition according to weights calculated before. Every blobber distributes its fraction of rewards according to standard algorithm among all the delegates _provide link to algo_
+For every blobber in partition there weights are calculated using formula from white paper (Alfa, Gamma, Zetta). Reward amount then distributed among all the blobbers in the partition according to weights calculated before. Every blobber distributes its fraction of rewards according to standard algorithm among all the delegates _?provide link to algo?_
 
 ## Challenge rewards
+Every time challenge is passed blobber and validator are rewarded.
+
+### Partition management
+Blobber is added to the partition for block rewards calculation on every first challenge passed this rewards period. All the fields in BlobberRewardNode except ChallengesPassed are fixed for that moment, only ChallengesPassed will be updated next time challenge is passed. 
+
+### Reward amount calculation
+Reward is calculated based on time unit values. All the available for reward values are stored in blobber allocation itself in `ChallengePoolIntegralValue` field. It is reduced every time reward is calculated
+```go
+                tp = allocChallenges.LatestCompletedChallenge.Created
+		rdtu = alloc.restDurationInTimeUnits(latestCompletedChallTime, config.TimeUnit)
+		dtu  = alloc.durationInTimeUnits(tp-latestCompletedChallTime, config.TimeUnit)
+	        reward = currency.Coin((dtu / rdtu) * float64(d.ChallengePoolIntegralValue))
+	        d.ChallengePoolIntegralValue -= reward
+```
+Reward value is also adjusted to the success rate of a blobber. If rewards are adjusted, difference is taken from challenge pool and burnt.
+```go
+        partial = float64(challenge.SuccessfulTickets) / float64(challenge.TotalValidators / 2)
+        blobberReward = reward * partial
+```
+
+### Reward distribution
+
 
 # Validator rewards
 
