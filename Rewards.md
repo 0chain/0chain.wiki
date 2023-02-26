@@ -1,8 +1,6 @@
-# Miner rewards
+# Miner and Sharder rewards
 
-# Sharder rewards
-
-# Blobber rewards
+# Blobber And Validator rewards
 
 ## Block rewards
 
