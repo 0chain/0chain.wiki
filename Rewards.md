@@ -63,7 +63,7 @@ Every time write marker is committed a portion of tokens from allocation write p
 The size written to allocation is rounded to the chunk size first (64kB as for now). 
 Then rest duration in time units is calculated as an amount of timeunits to the allocation expiry. 
 ```go
-        rdtu = allocation.Expiration - WriteMarker.Timestamp / timeunit
+        rdtu = (allocation.Expiration - WriteMarker.Timestamp) / timeunit
 ```
 Then the amount of tokens to be transferred to the pool is computed as 
 ```
@@ -80,10 +80,10 @@ Blobber is added to the partition for block rewards calculation on every first c
 ### Reward amount calculation
 Reward is calculated based on time unit values. All the available for reward values are stored in blobber allocation itself in `ChallengePoolIntegralValue` field. It is reduced every time reward is calculated
 ```go
-                tp = allocChallenges.LatestCompletedChallenge.Created
-		rdtu = alloc.restDurationInTimeUnits(latestCompletedChallTime, config.TimeUnit)
-		dtu  = alloc.durationInTimeUnits(tp-latestCompletedChallTime, config.TimeUnit)
-	        reward = currency.Coin((dtu / rdtu) * float64(d.ChallengePoolIntegralValue))
+                rdtu = (allocation.Expiration - PreviousCompletedChallenge.Created) / timeunit
+                timeBetweenChallenges = CurrentCompletedChallenge.Created - PreviousCompletedChallenge.Created
+		dtu  = (allocation.Expiration - timeBetweenChallenges) / timeunit
+	        reward = (dtu / rdtu) * float64(d.ChallengePoolIntegralValue)
 	        d.ChallengePoolIntegralValue -= reward
 ```
 Reward then is split in two part, blobberReward and validatorReward using provided in config ratio.
