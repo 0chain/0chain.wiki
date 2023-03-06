@@ -58,6 +58,22 @@ For every blobber in partition there weights are calculated using formula from w
 ## Challenge rewards
 Every time challenge is passed blobber and validator are rewarded.
 
+### Challenge pool
+Every time write marker is committed a portion of tokens from allocation write pool is transferred to the challenge pool. 
+The size written to allocation is rounded to the chunk size first (64kB as for now). 
+Then rest duration in time units is calculated as an amount of timeunits to the allocation expiry. 
+```go
+        rdtu = allocation.Expiration - WriteMarker.Timestamp / timeunit
+```
+Then the amount of tokens to be transferred to the pool is computed as 
+```
+        amount = size * Terms.WritePrice * rdtu
+```
+This amount is transferred to the challenge pool, also this amount is added to `ChallengePoolIntegralValue`
+
+
+
+
 ### Partition management
 Blobber is added to the partition for block rewards calculation on every first challenge passed this rewards period. All the fields in BlobberRewardNode except ChallengesPassed are fixed for that moment, only ChallengesPassed will be updated next time challenge is passed. 
 
