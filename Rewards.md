@@ -81,8 +81,7 @@ Blobber is added to the partition for block rewards calculation on every first c
 Reward is calculated based on time unit values. All the available for reward values are stored in blobber allocation itself in `ChallengePoolIntegralValue` field. It is reduced every time reward is calculated
 ```go
                 rdtu = (allocation.Expiration - PreviousCompletedChallenge.Created) / timeunit
-                timeBetweenChallenges = CurrentCompletedChallenge.Created - PreviousCompletedChallenge.Created
-		dtu  = (allocation.Expiration - timeBetweenChallenges) / timeunit
+		dtu  = (CurrentCompletedChallenge.Created - PreviousCompletedChallenge.Created) / timeunit
 	        reward = (dtu / rdtu) * float64(d.ChallengePoolIntegralValue)
 	        d.ChallengePoolIntegralValue -= reward
 ```
