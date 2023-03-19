@@ -40,7 +40,7 @@ type ValidationTicket struct {
 ### commitOnChain
 Blobber submits transactions `challenge_response` to blockchain with following data
 
-```
+```go
 type ChallengeResponse struct {
 	ChallengeID       string              `json:"challenge_id"`
 	ValidationTickets []*ValidationTicket `json:"validation_tickets"`
