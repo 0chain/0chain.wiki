@@ -4,19 +4,42 @@ Every block miner that produces block includes `generate_challenge` transaction 
 ### Partitions
 There are 2 global partitions used during challenge generations
 - **ALL_VALIDATORS_KEY** list of all validators
-- **ALL_CHALLENGE_READY_BLOBBERS_KEY** list of partitions ready blobbers, blobbers are added to the partition when first wrie was executed to the first blobber's allocation
+- **ALL_CHALLENGE_READY_BLOBBERS_KEY** list of partitions ready blobbers, blobbers are added to the partition when first write was executed to the one of blobber's allocations.
 
-Also for every blobber corresponding partition of it's allocations is used. This partitions are updated on every new allocation creation.
+Also for every blobber corresponding partition of its allocations is used. These partitions are updated on every new allocation creation.
 
 ### Generation process
 1. Miner selects all the valid validators to validate the challenges from the partition. Number of validators is defined by ``validators_per_challenge`` config setting. Not active validators are filtered out.
-2. Blobber is selected randomly (there are couple of modifications to rand there) from partition to be challenged
+2. Blobber is selected randomly with one of `randomWeightSelection`, `randomSelection` algorithms, every time one of two algorithms are chosen randomly
 3. BlobberAllocation is selected randomly from the partition, at this step finalized allocations are cleaned out from partitions.
 
+**randomWeightSelection**
+Defines weight as `staked * dataWritten`, and pick the blobber with biggest weight 
+```go
+		if len(challengeBlobbers) <= 5 {
+			blobbersSelected = challengeBlobbers
+		} else {
+			for i := 0; i < 5; i++ {
+				randomIndex := r.Intn(len(challengeBlobbers))
+				blobbersSelected = append(blobbersSelected, challengeBlobbers[randomIndex])
+			}
+		}
 
+		for _, bc := range blobbersSelected {
+			if bc.Weight > maxWeight {
+				maxWeight = bc.Weight
+				challengeBlobber = bc
+			}
+		}
+                return challengeBlobber
+```
 
-
-
+**randomSelection**
+selects random element from partition
+```go
+		randomIndex := r.Intn(len(challengeBlobbers))
+		return challengeBlobbers[randomIndex]
+```
 
 ## Blobber
 ### Fetching
