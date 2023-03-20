@@ -1,3 +1,23 @@
+## Challenge generation
+### Trigger
+Every block miner that produces block includes `generate_challenge` transaction into the block. Config `smart_contracts.storagesc.challenge_enabled` should be enabled.
+### Partitions
+There are 2 global partitions used during challenge generations
+- **ALL_VALIDATORS_KEY** list of all validators
+- **ALL_CHALLENGE_READY_BLOBBERS_KEY** list of partitions ready blobbers, blobbers are added to the partition when first wrie was executed to the first blobber's allocation
+
+Also for every blobber corresponding partition of it's allocations is used. This partitions are updated on every new allocation creation.
+
+### Generation process
+1. Miner selects all the valid validators to validate the challenges from the partition. Number of validators is defined by ``validators_per_challenge`` config setting. Not active validators are filtered out.
+2. Blobber is selected randomly (there are couple of modifications to rand there) from partition to be challenged
+3. BlobberAllocation is selected randomly from the partition, at this step finalized allocations are cleaned out from partitions.
+
+
+
+
+
+
 ## Blobber
 ### Fetching
 Blobber fetches open challenges in worker periodically, saving new challenges into the DB. 
