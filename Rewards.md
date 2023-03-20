@@ -98,7 +98,22 @@ Reward value is also adjusted to the success rate of a blobber. If rewards are a
 ```
 
 ### Reward distribution
-Reward amount is distributed among all the blobbers evenly. Every blobber distributes its fraction of rewards according to standard algorithm among all the delegates _?provide link to algo?_
+Reward amount is distributed among all the blobbers evenly. Every blobber distributes its fraction of rewards according to standard algorithm among all the delegates.
+
+- If provider doesn't have any delegates, then all the rewards go to provider's stake pool
+- If service charge is set, then provider will be guaranteed to receive service charge
+- Then value left is split among all the delegates of a provider proportionally with their weight
+```go
+		stakePool.Reward = stakePool.Reward + value
+		sp.Reward = stakePool.Reward + serviceCharge
+		valueLeft = value - serviceCharge
+	        for id, pool := range sp.Pools {
+		    ratio := pool.Balance / totalStake
+		    reward := valueLeft * ratio
+                    delegate.Reward = delegate.Reward, reward
+                    valueLeft = valueLeft - reward
+                }
+```
 
 ### Validator rewards
 Reward amount is distributed among all the validators evenly. Every validator distributes its fraction of rewards according to standard algorithm among all the delegates _?provide link to algo?_
