@@ -59,6 +59,8 @@ For every blobber in partition there weights are calculated using formula from w
 Every time challenge is passed blobber and validator are rewarded.
 
 ### Challenge pool
+Challenge pool stores token received from clients for it's writes and keeps them until allocation challenge is completed, tokens can be moved to the blobber in case of success, to the validator as a reward or in case of slashing, and to the client in case of failed challenge (slashing) or in case of data delete. 
+
 Every time write marker is committed a portion of tokens from allocation write pool is transferred to the challenge pool. 
 The size written to allocation is rounded to the chunk size first (64kB as for now). 
 Then rest duration in time units is calculated as an amount of timeunits to the allocation expiry. 
@@ -71,8 +73,8 @@ Then the amount of tokens to be transferred to the pool is computed as
 ```
 This amount is transferred to the challenge pool, also this amount is added to `ChallengePoolIntegralValue`
 
-
-
+### Challenge Pool Integral Value
+To keep track of challenge pool fraction related to a particular blobber-allocation pair integral value was introduce. It behaves exactly the same way and should be always in sync with corresponding challenge pool. It means, that the summary of integral values for every blobber for a current allocation is exactly the challenge pool balance for any moment in time. 
 
 ### Partition management
 Blobber is added to the partition for block rewards calculation on every first challenge passed this rewards period. All the fields in BlobberRewardNode except ChallengesPassed are fixed for that moment, only ChallengesPassed will be updated next time challenge is passed. 
