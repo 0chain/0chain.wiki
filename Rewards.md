@@ -87,6 +87,9 @@ Reward is calculated based on time unit values. All the available for reward val
 	    reward = (dtu / rdtu) * float64(d.ChallengePoolIntegralValue)
 	    d.ChallengePoolIntegralValue -= reward
 ```
+If intervals `dtu` are even, then rewards will be split evenly between the intervals for constant ChallengePoolIntegralValue (it will be spent evenly in the intervals).
+
+
 Reward then is split in two part, blobberReward and validatorReward using provided in config ratio.
 ```go
         validatorsReward = reward * config.validator_reward
