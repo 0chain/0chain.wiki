@@ -61,6 +61,7 @@ num_miner_delegates_rewarded: 10
 num_sharders_rewarded: 1
 num_sharder_delegates_rewarded: 5
 ```
+We also use the miner and sharder service charge in the calculations. A typical value for this would be `0.1`.
 
 # Blobber And Validator rewards
 
