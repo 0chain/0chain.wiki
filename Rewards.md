@@ -1,5 +1,51 @@
 # Miner and Sharder rewards
 
+Miner, sharders and their delegates receive rewards each round. 
+There is a lottery every round where a subset of the miners and sharders are chosen to receive the rewards.
+
+There are two types of rewards paid to miners and sharders.
+
+1. Block rewards. This is a fixed amount paid out every round. The amount is found in the smart-contract config `minersc.block_reward` field.
+2. Income. This is a fees paid for transactions run this round. 
+
+The rewards are totalled and split between miners and sharders in the ratio `minersc.share_ratio`:1-minersc.share_ratio`. Usually, we want to choose `share_ratio` so the payments to miners and sharders is the same.
+
+## Miners
+
+Every round, one of the active miners is chosen to receive all the miner rewards for that round. The miner receives a fraction equal to the chosen miner's service charge. The remaining reward is split up between the miner's delegates.
+
+```
+miner service charge = block_reward * share_ratio * miner's_service_charge
+```
+
+### Miner Delegates
+
+When paying rewards to delegates, we pay only a subset of the delegates. For miners, the number of delegates we reward is given by the setting `minersc.num_miner_delegates_rewarded`. We choose at ransom `minersc.num_miner_delegates_rewarded` delegates to receive rewards or all delegates if the number is less than `minersc.num_miner_delegates_rewarded`. We then split the reward up between the selected delegates in ratio to their balance.
+
+```
+paid to a miner's delegate pool = block_reward * share_ratio * (1-miner's_service_charge)
+individual delegate reward = (paid to delegate pool) * delegate's balance / total balances of selected delegates
+```
+
+## Sharders
+
+Every round the 0chain selects `minersc.num_sharders_rewarded` active sharders at random to receive that round's reward. The sharder share of the reward is split evenly amongst the selected sharders. 
+
+Each sharder gets a fraction of that sharder's reward, determined by the shader's service charge.
+
+```
+sharder service charge = block_reward * (1-share_ratio) * sharder's_service_charge
+```
+
+### Sharders Delegates
+
+Sharder delegates are rewarded similarly to miners. For each sharder, we select `minersc.num_sharder_delegates_rewarded` delegates to receive a reward, or all delegates if less.
+
+```
+paid to a sharder's delegates = block_reward * share_ratio * (1-miner's_service_charge)
+individual delegate reward = (paid to a sharder's delegates ) * delegate's balance / total balances of selected delegates
+```
+
 # Blobber And Validator rewards
 
 ## Block rewards
