@@ -1,14 +1,14 @@
 # Miner and Sharder rewards
 
 Miner, sharders and their delegates receive rewards each round. 
-There is a lottery every round where a subset of the miners and sharders are chosen to receive the rewards.
+There is a lottery every round where a subset of the miners, sharders and their delegates are chosen to receive the rewards.
 
 There are two types of rewards paid to miners and sharders.
 
 1. Block rewards. This is a fixed amount paid out every round. The amount is found in the smart-contract config `minersc.block_reward` field.
 2. Income. This is a fees paid for transactions run this round. 
 
-The rewards are totalled and split between miners and sharders in the ratio `minersc.share_ratio`:1-minersc.share_ratio`. Usually, we want to choose `share_ratio` so the payments to miners and sharders is the same.
+The rewards are totalled and split between miners and sharders in the ratio `minersc.share_ratio:1-minersc.share_ratio`. Usually, we want to choose `share_ratio` so the payments to miners equal the payments to sharders.
 
 ## Miners
 
@@ -34,7 +34,7 @@ Every round the 0chain selects `minersc.num_sharders_rewarded` active sharders a
 Each sharder gets a fraction of that sharder's reward, determined by the shader's service charge.
 
 ```
-sharder service charge = block_reward * (1-share_ratio) * sharder's_service_charge
+sharder service charge = block_reward * (1-share_ratio) * sharder's_service_charge / num_sharder_delegates_rewarded
 ```
 
 ### Sharders Delegates
@@ -42,8 +42,20 @@ sharder service charge = block_reward * (1-share_ratio) * sharder's_service_char
 Sharder delegates are rewarded similarly to miners. For each sharder, we select `minersc.num_sharder_delegates_rewarded` delegates to receive a reward, or all delegates if less.
 
 ```
-paid to a sharder's delegates = block_reward * share_ratio * (1-miner's_service_charge)
+paid to a sharder's delegates = block_reward * share_ratio * (1-miner's_service_charge) / num_sharder_delegates_rewarded
 individual delegate reward = (paid to a sharder's delegates ) * delegate's balance / total balances of selected delegates
+```
+
+## Releated config values
+
+All these values are initially set from `sc.yaml`, the `smart_contracts.minersc key`
+
+```go
+block_reward:
+share_ratio: 0.5
+num_miner_delegates_rewarded: 10
+num_sharders_rewarded: 1
+num_sharder_delegates_rewarded: 5
 ```
 
 # Blobber And Validator rewards
