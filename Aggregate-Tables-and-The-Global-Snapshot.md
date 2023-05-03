@@ -32,3 +32,6 @@
       - Reducing the allocation with `--tokens` flag. The amount is the value of the flag.
 
 > Locked data are no more circulating, thus removed from "ZCN Supply" and will return back when unlocked.
+
+### Providers' Count: `blobber_count`, `miner_count`, `sharder_count`, `validator_count`, `authorizer_count`
+- Simply the count of **active** providers (i.e. not killed nor shutdown)
