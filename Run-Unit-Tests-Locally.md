@@ -16,6 +16,9 @@ sudo make install-shared
 ```
 > Note: For macOS, especially Apple Silicon processors, libraries that you install using homebrew is save in `/opt/homebrew/lib`, which is not readable by ld compiler (the one used to compile go for build and test), so you'll need either to add this directory to ld path, or just add symlinks to the libraries you'll need to `/usr/local/lib`: `ln -fs /opt/homebrew/lib/libzstd.dylib /usr/local/lib/libzstd.dylib` for `lztsd` or `libzstd` as an example. You'll need to do so for the following libraries: `libzstd`, `liblz4`, `libsnappy`, `libcrypto`, `libgmp` `libgmpxx`. Please add to this wiki if you find any other libraries. If you find any trouble, feel free to communicate it in ochain-core channel.
 
+> Note: For Ubuntu Users, If you have all the [dependencies](https://github.com/linxGnu/grocksdb#prerequisite) installed on your machine, make sure they're all up-to-date. You can run `sudo apt-get update`
+
+
 Refer to [this page](https://github.com/facebook/rocksdb/blob/main/INSTALL.md) for more on rocksdb installation
 
 ### `mcl/bls`
