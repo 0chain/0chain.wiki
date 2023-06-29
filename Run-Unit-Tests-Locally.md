@@ -34,6 +34,11 @@ sudo make MCL_DIR=./mcl MCL_USE_GMP=0 BLS_ETH=1 -j 4 install
 ## Using Docker
 We have a special docker compose project that runs unit testing, regardless of your device's OS or architecture, it builds an environment for the tests and runs them.
 > Note: You need Docker installed on your machine.
+Bring the base docker container up for the unit tests:
+```
+cd 0chain
+./docker.local/bin/build.base.sh
+```
 
 All you need to do is simply in the root of this repo (0chain):
 ```bash
