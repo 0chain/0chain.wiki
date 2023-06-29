@@ -4,7 +4,7 @@
 You'll need docker, even if you'll run the tests without it. That's because tests in `0chain.net/smartcontract/dbs/event` uses docker to dynamically run a temporary database container.
 
 ### `mockery`
-Mockery is a tool to generate mock files for go tests. Please refer to the documentation [here](https://github.com/vektra/mockery) for installation on different platforms.
+Mockery is a tool to generate mock files for go tests. Please refer to the documentation [here](https://vektra.github.io/mockery/latest/installation/) for installation on different platforms.
 
 ### `rocksdb` (recommended, only for no-docker runs)
 Rocksdb is used in both miner and sharder, and it's a persistent key-value store. To install on macOS or Linux (steps for version 8.1.1):
