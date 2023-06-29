@@ -35,22 +35,22 @@ sudo make MCL_DIR=./mcl MCL_USE_GMP=0 BLS_ETH=1 -j 4 install
 We have a special docker compose project that runs unit testing, regardless of your device's OS or architecture, it builds an environment for the tests and runs them.
 > Note: You need Docker installed on your machine.
 Bring the base docker container up for the unit tests:
-```
+```bash
 cd 0chain
 ./docker.local/bin/build.base.sh
 ```
 
-All you need to do is simply in the root of this repo (0chain):
+Run all the unit tests in the `0chain` repo:
 ```bash
 ./docker.local/bin/unit_test.sh
 ```
 
-You can specify a specific module to run tests against
+Or, you can specify a specific module to run tests against
 ```bash
 ./docker.local/bin/unit_test.sh 0chain.net/smartcontract/dbs/event
 ```
 
-It automatically generate mock files using mockery, this will take some time. If you need to disable this (needs to be run at least ones), use `--no-mocks` flag.
+It automatically generates mock files using mockery, this will take some time. If you need to disable this (needs to be run at least once), use `--no-mocks` flag.
 ```bash
 ./docker.local/bin/unit_test.sh --no-mocks
 ```
